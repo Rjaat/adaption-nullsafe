@@ -1,0 +1,7 @@
+modal>=1.0
+
+# Only for merging / local serving on a GPU machine:
+# torch
+# transformers
+# peft
+# huggingface_hub

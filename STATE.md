@@ -4,9 +4,9 @@
 > this file and commit. Keep it short and current. This is the only file you need to read
 > after cloning on a new machine.
 
-**Last updated:** 2026-12-04 (session 1 — harness + dataset + first training run)
-**Current phase:** Phase 2 — first AutoScientist run
-**Overall status:** 🟡 Training run `31d150c1` is `running` (0/1 iterations).
+**Last updated:** 2026-12-04 (session 2 — first run succeeded, checkpoint downloaded)
+**Current phase:** Phase 3 — baseline + tuned evaluation
+**Overall status:** 🟢 Run `31d150c1` succeeded (win rate 0.6182). Adapter downloaded. Blocked on a GPU endpoint for eval.
 
 ## Key IDs
 
@@ -16,6 +16,9 @@
 | Adaption dataset (full) | `bc6b9df4-2526-4e34-8fc5-9a17cae650f7` (`nullsafe-train-v1`, 1,003 rows) |
 | Adaption dataset (pilot) | `2d2b1878-9159-427b-8bb8-62e110916f9b` (`nullsafe-pilot`, 24 rows) |
 | AutoScientist run | `31d150c1-f60e-48b9-a0ea-a4626c609c38` |
+| Run result | `succeeded`, `best_win_rate=0.6182`, 34 steps, loss 0.112 → 0.038 |
+| Checkpoint | `models/31d150c1-f60e-48b9-a0ea-a4626c609c38/` (82.4 MB LoRA adapter) |
+| Adapter base (config) | `togethercomputer/Qwen3.5-4B` — merge against `Qwen/Qwen3.5-4B`, verify first |
 | Run config | LoRA r=16, 1 epoch, lr 5e-5, all-linear, max_iterations=1 |
 | CUAD source | `data/raw/cuad/data/CUADv1.json` (510 contracts) |
 | Local repo | `~/Documents/Projects/adaption-nullsafe` |
@@ -23,8 +26,8 @@
 
 ## Next actions
 
-1. [ ] Wait for run `31d150c1` → record status, `best_win_rate`, credit burn in the *Run log*.
-2. [ ] Download the checkpoint: `python scripts/download_checkpoint.py --run-id 31d150c1-...`
+1. [x] Run `31d150c1` succeeded → win rate 0.6182, 34 steps, loss 0.112 → 0.038.
+2. [x] Download the checkpoint → `models/31d150c1-…/` (LoRA adapter, 82.4 MB).
 3. [ ] Stand up a Qwen3.5-4B endpoint for the base-model baseline (A100 vLLM or Modal; see `docs/EVAL.md`).
 4. [ ] Baseline: `make baseline EVAL=data/test.jsonl` and `EVAL=data/test_traps.jsonl`.
 5. [ ] Score the tuned checkpoint on the same two files; write both rows into `results/REPORT.md`.
@@ -49,6 +52,8 @@
 | 2026-12-04 | Upload full dataset | `bc6b9df4…`, 1,003 rows, succeeded |
 | 2026-12-04 | `recommend_hyperparams` | LoRA r16 / 1 epoch / lr 5e-5 |
 | 2026-12-04 | Launch run `31d150c1` | running, 0/1 iterations |
+| 2026-12-04 | Run `31d150c1` finished | **succeeded**, win 0.6182, 34 steps, loss 0.112 → 0.038 |
+| 2026-12-04 | Download checkpoint | 82.4 MB LoRA adapter, extracted to `models/31d150c1-…/` |
 
 ## Decisions
 

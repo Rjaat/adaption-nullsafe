@@ -80,6 +80,9 @@ scripts/
   train_adaption.py           launch + poll AutoScientist
   download_checkpoint.py      fetch the best checkpoint
   baseline.py                 score any OpenAI-compatible endpoint
+  make_report.py              results/REPORT.md from scorer output
+  merge_lora.py               merge adapter -> full weights (GPU)
+modal_app.py                  serve base/tuned Qwen3.5-4B on Modal
 tests/test_nullsafe.py        18 unit tests
 
 docs/
