@@ -18,7 +18,7 @@ For the tuned endpoint, vLLM applies the LoRA adapter at request time:
     --model nullsafe
     (or keep the base id and pass the adapter with --lora-modules)
 
-Cost control: `scaledown_window` keeps the GPU warm for 20 minutes after the last
+Cost control: `scaledown_window` keeps the GPU warm for 5 minutes after the last
 request, then scales to zero.
 """
 from __future__ import annotations
@@ -67,7 +67,8 @@ def _launch(extra: list[str]) -> None:
     image=vllm_image,
     gpu=GPU,
     timeout=2 * 60 * 60,
-    scaledown_window=20 * 60,
+    scaledown_window=5 * 60,
+    max_containers=1,
     secrets=[hf_secret],
 )
 @modal.web_server(port=8000, startup_timeout=30 * 60)
@@ -79,7 +80,8 @@ def serve_base() -> None:
     image=tuned_image,
     gpu=GPU,
     timeout=2 * 60 * 60,
-    scaledown_window=20 * 60,
+    scaledown_window=5 * 60,
+    max_containers=1,
     secrets=[hf_secret],
 )
 @modal.web_server(port=8000, startup_timeout=30 * 60)

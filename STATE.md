@@ -33,12 +33,13 @@
 
 1. [x] Run `31d150c1` succeeded → win rate 0.6182, 34 steps, loss 0.112 → 0.038.
 2. [x] Download the checkpoint → `models/31d150c1-…/` (LoRA adapter, 82.4 MB).
-3. [ ] Stand up a Qwen3.5-4B endpoint for the base-model baseline (A100 vLLM or Modal; see `docs/EVAL.md`).
-4. [ ] Baseline: `make baseline EVAL=data/test.jsonl` and `EVAL=data/test_traps.jsonl`.
-5. [ ] Score the tuned checkpoint on the same two files; write both rows into `results/REPORT.md`.
-6. [ ] Merge LoRA → full weights, push to Hugging Face **and** Kaggle.
-7. [ ] Fill `docs/MODEL-CARD.md` and `docs/SUBMISSION.md`.
-8. [ ] Submit on HackCulture before **17 Dec 2026, 11:59 PM**.
+3. [x] Serve Qwen3.5-4B: A100 endpoint + Modal `serve_base` / `serve_tuned`.
+4. [x] Baseline test split: 53/53 scored (`results/REPORT.md`).
+5. [ ] Finish base traps (68/100) and score the tuned checkpoint on both files.
+6. [ ] Write both rows into `results/REPORT.md`.
+7. [ ] Merge LoRA → full weights, push to Hugging Face **and** Kaggle.
+8. [ ] Fill `docs/MODEL-CARD.md` and `docs/SUBMISSION.md`.
+9. [ ] Submit on HackCulture before **17 Dec 2026, 11:59 PM**.
 
 ## Blockers
 
@@ -65,6 +66,9 @@
 | 2026-12-04 | Eval resume support | added; reruns continue from saved ids instead of restarting |
 | 2026-12-04 | vLLM adapter copy | `models/nullsafe-adapter` (base name rewritten to `Qwen/Qwen3.5-4B`) |
 | 2026-12-04 | Modal deploy | `serve_base` + `serve_tuned` deployed (A100-80GB, scale-to-zero 20 min) |
+| 2026-12-04 | Base test | **53/53**: schema 0.377 · F1 0.552 · abstain 0.830 · halluc 0.170 · support 0.757 |
+| 2026-12-04 | Base traps | stopped at 68/100 to fix Modal container fan-out |
+| 2026-12-04 | Modal redeploy | `max_containers=1`, 5-min scale-down |
 
 ## Decisions
 

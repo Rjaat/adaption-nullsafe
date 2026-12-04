@@ -10,6 +10,7 @@ data/*
 # results (reports are committed selectively)
 results/*
 !results/README.md
+!results/REPORT.md
 
 # models / outputs
 models/
