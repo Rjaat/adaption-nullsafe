@@ -1,0 +1,94 @@
+"""Score any OpenAI-compatible chat endpoint on a NullSafe eval split.
+
+    export BASELINE_BASE_URL=http://localhost:8000/v1
+    export BASELINE_MODEL=Qwen/Qwen3.5-4B
+    python scripts/baseline.py --eval data/test.jsonl --out data/preds_base.jsonl
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import sys
+import time
+import urllib.error
+import urllib.request
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+
+from nullsafe.prompts import messages  # noqa: E402
+from nullsafe.scorer import score_records  # noqa: E402
+from nullsafe.schema import load_schema  # noqa: E402
+
+
+def call(base_url: str, api_key: str, model: str, msgs: list[dict], timeout: int, retries: int = 3) -> str:
+    body = json.dumps({
+        "model": model,
+        "messages": msgs,
+        "temperature": 0,
+        "max_tokens": 1024,
+    }).encode()
+    req = urllib.request.Request(
+        base_url.rstrip("/") + "/chat/completions",
+        data=body,
+        headers={"Content-Type": "application/json", "Authorization": f"Bearer {api_key}"},
+        method="POST",
+    )
+    last = None
+    for attempt in range(retries):
+        try:
+            with urllib.request.urlopen(req, timeout=timeout) as resp:
+                data = json.loads(resp.read())
+            return data["choices"][0]["message"]["content"]
+        except (urllib.error.URLError, TimeoutError, KeyError) as exc:
+            last = exc
+            time.sleep(2 * (attempt + 1))
+    raise RuntimeError(f"request failed after {retries} attempts: {last}")
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--eval", required=True)
+    ap.add_argument("--out", required=True, help="predictions jsonl")
+    ap.add_argument("--report", default=None, help="scores json (default: <out>.report.json)")
+    ap.add_argument("--base-url", default=os.getenv("BASELINE_BASE_URL", "http://localhost:8000/v1"))
+    ap.add_argument("--model", default=os.getenv("BASELINE_MODEL", "Qwen/Qwen3.5-4B"))
+    ap.add_argument("--api-key", default=os.getenv("BASELINE_API_KEY", "none"))
+    ap.add_argument("--timeout", type=int, default=180)
+    ap.add_argument("--limit", type=int, default=0)
+    args = ap.parse_args(argv)
+
+    schema = load_schema()
+    rows = [json.loads(line) for line in open(args.eval, encoding="utf-8") if line.strip()]
+    if args.limit:
+        rows = rows[: args.limit]
+
+    out_path = Path(args.out)
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    preds = []
+    with open(out_path, "w", encoding="utf-8") as f:
+        for i, row in enumerate(rows, 1):
+            content = call(args.base_url, args.api_key, args.model,
+                           messages(row["source"], schema), args.timeout)
+            preds.append({"id": row["id"], "output": content})
+            f.write(json.dumps(preds[-1], ensure_ascii=False) + "\n")
+            print(f"[{i}/{len(rows)}] {row['id']}", file=sys.stderr)
+
+    report = score_records(
+        [{"gold": r["gold"], "pred": p["output"], "source": r["source"]} for r, p in zip(rows, preds)],
+        schema,
+    )
+    report_path = Path(args.report) if args.report else out_path.with_suffix(".report.json")
+    report_path.write_text(json.dumps(report, indent=2), encoding="utf-8")
+
+    headline = {k: report[k] for k in (
+        "rows", "schema_valid_rate", "abstention_recall", "hallucination_rate", "evidence_support_rate"
+    )}
+    headline["presence_f1"] = report["micro"]["f1"]
+    print(json.dumps(headline, indent=2))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

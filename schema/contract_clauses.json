@@ -1,0 +1,56 @@
+{
+  "name": "contract-clauses-v1",
+  "version": "1.0.0",
+  "description": "Null-safe extraction of 12 high-value contract clauses.",
+  "output_contract": "Return one JSON object with exactly the keys listed in fields. A value is null when the clause is absent from the document. Otherwise it is {\"text\": \"<verbatim span copied from the document>\"}. Never guess, never paraphrase the span.",
+  "fields": {
+    "parties": {
+      "question": "Who are the parties to this agreement? List their full legal names.",
+      "cuad": "Parties"
+    },
+    "agreement_date": {
+      "question": "What is the date of the agreement?",
+      "cuad": "Agreement Date"
+    },
+    "effective_date": {
+      "question": "What is the effective date of the agreement?",
+      "cuad": "Effective Date"
+    },
+    "expiration_date": {
+      "question": "What is the expiration date or end of the term?",
+      "cuad": "Expiration Date"
+    },
+    "governing_law": {
+      "question": "Which jurisdiction's law governs the agreement?",
+      "cuad": "Governing Law"
+    },
+    "renewal_term": {
+      "question": "What is the renewal term or automatic renewal condition?",
+      "cuad": "Renewal Term"
+    },
+    "notice_period": {
+      "question": "What notice period is required to terminate renewal?",
+      "cuad": "Notice Period To Terminate Renewal"
+    },
+    "termination_for_convenience": {
+      "question": "May a party terminate for convenience without cause? Quote the provision.",
+      "cuad": "Termination For Convenience"
+    },
+    "cap_on_liability": {
+      "question": "Is liability capped? Quote the cap provision.",
+      "cuad": "Cap On Liability"
+    },
+    "uncapped_liability": {
+      "question": "Is any liability expressly uncapped or excluded from a cap?",
+      "cuad": "Uncapped Liability"
+    },
+    "non_compete": {
+      "question": "Is there a non-compete or competitive restriction? Quote it.",
+      "cuad": "Non-Compete"
+    },
+    "anti_assignment": {
+      "question": "Is assignment or transfer restricted? Quote the restriction.",
+      "cuad": "Anti-Assignment"
+    }
+  }
+}
