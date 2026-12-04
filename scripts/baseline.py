@@ -17,7 +17,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
-from nullsafe.prompts import messages  # noqa: E402
+from nullsafe.prompts import flattened_instruction  # noqa: E402
 from nullsafe.scorer import score_records  # noqa: E402
 from nullsafe.schema import load_schema  # noqa: E402
 
@@ -70,7 +70,8 @@ def main(argv=None) -> int:
     with open(out_path, "w", encoding="utf-8") as f:
         for i, row in enumerate(rows, 1):
             content = call(args.base_url, args.api_key, args.model,
-                           messages(row["source"], schema), args.timeout)
+                           [{"role": "user", "content": flattened_instruction(row["source"], schema)}],
+                           args.timeout)
             preds.append({"id": row["id"], "output": content})
             f.write(json.dumps(preds[-1], ensure_ascii=False) + "\n")
             print(f"[{i}/{len(rows)}] {row['id']}", file=sys.stderr)
