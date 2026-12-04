@@ -4,9 +4,9 @@
 > this file and commit. Keep it short and current. This is the only file you need to read
 > after cloning on a new machine.
 
-**Last updated:** 2026-12-04 (session 2 — first run succeeded, checkpoint downloaded)
-**Current phase:** Phase 3 — baseline + tuned evaluation
-**Overall status:** 🟢 Run `31d150c1` succeeded (win rate 0.6182). Adapter downloaded. Blocked on a GPU endpoint for eval.
+**Last updated:** 2026-12-04 (session 3 — evaluation complete)
+**Current phase:** Phase 4 — merge + release
+**Overall status:** 🟢 Tuned model wins on schema-validity, F1 and abstention. Next: merge → HF + Kaggle → submit.
 
 ## Key IDs
 
@@ -35,18 +35,18 @@
 2. [x] Download the checkpoint → `models/31d150c1-…/` (LoRA adapter, 82.4 MB).
 3. [x] Serve Qwen3.5-4B: A100 endpoint + Modal `serve_base` / `serve_tuned`.
 4. [x] Baseline test split: 53/53 scored (`results/REPORT.md`).
-5. [ ] Finish base traps (68/100) and score the tuned checkpoint on both files.
-6. [ ] Write both rows into `results/REPORT.md`.
+5. [x] Tuned eval: 53/53 contracts + 100/100 traps. Base traps 68/100 (same 68 compared).
+6. [x] Results written to `results/REPORT.md`.
 7. [ ] Merge LoRA → full weights, push to Hugging Face **and** Kaggle.
 8. [ ] Fill `docs/MODEL-CARD.md` and `docs/SUBMISSION.md`.
 9. [ ] Submit on HackCulture before **17 Dec 2026, 11:59 PM**.
 
 ## Blockers
 
-- **Baseline endpoint.** A100 `10.10.5.114:8000` went down after 25/53 rows. Modal
-  `serve_base` is the fallback; reruns resume from `data/preds_base.jsonl`.
-- **Tuned endpoint.** Not served yet. `models/nullsafe-adapter` is ready for vLLM
-  `--enable-lora` or Modal `serve_tuned`.
+- **Baseline endpoint.** Done. Base test 53/53; base traps 68/100 (optional to finish).
+- **Tuned endpoint.** Done. Modal app stopped to stop billing.
+- **Release credentials.** Need `HF_TOKEN` and Kaggle credentials in `.env` (not yet present)
+  before merging/pushing. Do not commit them.
 - **Credit balance.** No balance endpoint in the API; check the Adaption dashboard manually.
 - **Entrant identity.** HackCulture rules: individual submission. Confirm the submitting name
   and the email that should own the prize before the final submit.
@@ -69,6 +69,9 @@
 | 2026-12-04 | Base test | **53/53**: schema 0.377 · F1 0.552 · abstain 0.830 · halluc 0.170 · support 0.757 |
 | 2026-12-04 | Base traps | stopped at 68/100 to fix Modal container fan-out |
 | 2026-12-04 | Modal redeploy | `max_containers=1`, 5-min scale-down |
+| 2026-12-04 | Tuned test | **53/53**: schema **1.000** · F1 **0.939** · abstain 0.895 · halluc **0.105** · support 0.984 |
+| 2026-12-04 | Tuned traps | **100/100**: schema 0.980 · F1 0.930 · abstain 0.900 · halluc 0.100 · support 0.987 |
+| 2026-12-04 | Modal app | stopped after eval (cost control) |
 
 ## Decisions
 

@@ -9,7 +9,7 @@
 - **Fine-tuning:** LoRA (r=16, alpha=32, all-linear), SFT via Adaption AutoScientist
 - **Language:** English
 - **Task:** extract 12 contract clauses; output `null` when a clause is absent
-- **Input limit:** [context used] tokens
+- **Input limit:** 131,072 tokens (vLLM serving limit used for evaluation)
 - **Release:** [HF URL] · [Kaggle URL]
 
 ## Intended use
@@ -46,12 +46,13 @@ Same harness for base and tuned (`scripts/baseline.py`), on 55 held-out contract
 
 | Metric | Base | Tuned | Δ |
 |---|---|---|---|
-| schema_valid | [ ] | [ ] | [ ] |
-| presence_f1 | [ ] | [ ] | [ ] |
-| abstention_recall | [ ] | [ ] | [ ] |
-| hallucination_rate | [ ] | [ ] | [ ] |
-| evidence_support | [ ] | [ ] | [ ] |
-| trap hallucination_rate | [ ] | [ ] | [ ] |
+| schema_valid | 0.377 | **1.000** | +0.623 |
+| presence_f1 | 0.552 | **0.939** | +0.387 |
+| value_match | 0.806 | 0.765 | −0.041 |
+| abstention_recall | 0.830 | **0.895** | +0.065 |
+| hallucination_rate | 0.170 | **0.105** | −0.065 |
+| evidence_support | 0.757 | **0.984** | +0.227 |
+| trap hallucination_rate | 0.194 | **0.108** | −0.086 |
 
 ## Limitations
 

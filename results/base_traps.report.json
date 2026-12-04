@@ -1,0 +1,1070 @@
+{
+  "rows": 68,
+  "schema_valid_rate": 0.36764705882352944,
+  "micro": {
+    "tp": 222,
+    "fp": 70,
+    "fn": 234,
+    "precision": 0.7602739726027398,
+    "recall": 0.4868421052631579,
+    "f1": 0.5935828877005348
+  },
+  "abstention_recall": 0.8055555555555556,
+  "hallucination_rate": 0.19444444444444445,
+  "evidence_support_rate": 0.7054794520547946,
+  "value_match_rate": 0.7882882882882883,
+  "fields": {
+    "parties": {
+      "tp": 38,
+      "fp": 0,
+      "fn": 30,
+      "precision": 1.0,
+      "recall": 0.5588235294117647,
+      "f1": 0.7169811320754718,
+      "gold_absent": 0,
+      "abstention_recall": null,
+      "hallucination_rate": null,
+      "evidence_support_rate": 0.868421052631579,
+      "value_match_rate": 0.8947368421052632
+    },
+    "agreement_date": {
+      "tp": 32,
+      "fp": 0,
+      "fn": 30,
+      "precision": 1.0,
+      "recall": 0.5161290322580645,
+      "f1": 0.6808510638297872,
+      "gold_absent": 6,
+      "abstention_recall": 1.0,
+      "hallucination_rate": 0.0,
+      "evidence_support_rate": 1.0,
+      "value_match_rate": 0.875
+    },
+    "effective_date": {
+      "tp": 27,
+      "fp": 5,
+      "fn": 25,
+      "precision": 0.84375,
+      "recall": 0.5192307692307693,
+      "f1": 0.6428571428571429,
+      "gold_absent": 16,
+      "abstention_recall": 0.6875,
+      "hallucination_rate": 0.3125,
+      "evidence_support_rate": 0.9375,
+      "value_match_rate": 0.9259259259259259
+    },
+    "expiration_date": {
+      "tp": 19,
+      "fp": 0,
+      "fn": 31,
+      "precision": 1.0,
+      "recall": 0.38,
+      "f1": 0.5507246376811594,
+      "gold_absent": 18,
+      "abstention_recall": 1.0,
+      "hallucination_rate": 0.0,
+      "evidence_support_rate": 0.47368421052631576,
+      "value_match_rate": 0.47368421052631576
+    },
+    "governing_law": {
+      "tp": 36,
+      "fp": 2,
+      "fn": 24,
+      "precision": 0.9473684210526315,
+      "recall": 0.6,
+      "f1": 0.7346938775510204,
+      "gold_absent": 8,
+      "abstention_recall": 0.75,
+      "hallucination_rate": 0.25,
+      "evidence_support_rate": 0.8947368421052632,
+      "value_match_rate": 0.8888888888888888
+    },
+    "renewal_term": {
+      "tp": 4,
+      "fp": 10,
+      "fn": 14,
+      "precision": 0.2857142857142857,
+      "recall": 0.2222222222222222,
+      "f1": 0.25,
+      "gold_absent": 50,
+      "abstention_recall": 0.8,
+      "hallucination_rate": 0.2,
+      "evidence_support_rate": 0.2857142857142857,
+      "value_match_rate": 1.0
+    },
+    "notice_period": {
+      "tp": 2,
+      "fp": 11,
+      "fn": 8,
+      "precision": 0.15384615384615385,
+      "recall": 0.2,
+      "f1": 0.17391304347826086,
+      "gold_absent": 58,
+      "abstention_recall": 0.8103448275862069,
+      "hallucination_rate": 0.1896551724137931,
+      "evidence_support_rate": 0.3076923076923077,
+      "value_match_rate": 1.0
+    },
+    "termination_for_convenience": {
+      "tp": 11,
+      "fp": 9,
+      "fn": 17,
+      "precision": 0.55,
+      "recall": 0.39285714285714285,
+      "f1": 0.45833333333333337,
+      "gold_absent": 40,
+      "abstention_recall": 0.775,
+      "hallucination_rate": 0.225,
+      "evidence_support_rate": 0.6,
+      "value_match_rate": 0.8181818181818182
+    },
+    "cap_on_liability": {
+      "tp": 9,
+      "fp": 5,
+      "fn": 29,
+      "precision": 0.6428571428571429,
+      "recall": 0.23684210526315788,
+      "f1": 0.34615384615384615,
+      "gold_absent": 30,
+      "abstention_recall": 0.8333333333333334,
+      "hallucination_rate": 0.16666666666666666,
+      "evidence_support_rate": 0.35714285714285715,
+      "value_match_rate": 0.3333333333333333
+    },
+    "uncapped_liability": {
+      "tp": 6,
+      "fp": 9,
+      "fn": 4,
+      "precision": 0.4,
+      "recall": 0.6,
+      "f1": 0.48,
+      "gold_absent": 58,
+      "abstention_recall": 0.8448275862068966,
+      "hallucination_rate": 0.15517241379310345,
+      "evidence_support_rate": 0.2,
+      "value_match_rate": 0.0
+    },
+    "non_compete": {
+      "tp": 8,
+      "fp": 13,
+      "fn": 2,
+      "precision": 0.38095238095238093,
+      "recall": 0.8,
+      "f1": 0.5161290322580645,
+      "gold_absent": 58,
+      "abstention_recall": 0.7758620689655172,
+      "hallucination_rate": 0.22413793103448276,
+      "evidence_support_rate": 0.38095238095238093,
+      "value_match_rate": 0.75
+    },
+    "anti_assignment": {
+      "tp": 30,
+      "fp": 6,
+      "fn": 20,
+      "precision": 0.8333333333333334,
+      "recall": 0.6,
+      "f1": 0.6976744186046512,
+      "gold_absent": 18,
+      "abstention_recall": 0.6666666666666666,
+      "hallucination_rate": 0.3333333333333333,
+      "evidence_support_rate": 0.8888888888888888,
+      "value_match_rate": 0.7666666666666667
+    }
+  },
+  "detail": [
+    {
+      "valid": false,
+      "errors": [
+        "missing keys: ['agreement_date', 'anti_assignment', 'cap_on_liability', 'effective_date', 'expiration_date', 'governing_law', 'non_compete', 'notice_period', 'parties', 'renewal_term', 'termination_for_convenience', 'uncapped_liability']",
+        "unexpected keys: ['text']"
+      ],
+      "wrong_presence": [
+        "parties",
+        "agreement_date",
+        "effective_date",
+        "expiration_date",
+        "governing_law",
+        "renewal_term",
+        "notice_period",
+        "termination_for_convenience",
+        "cap_on_liability"
+      ]
+    },
+    {
+      "valid": false,
+      "errors": [
+        "missing keys: ['agreement_date', 'anti_assignment', 'cap_on_liability', 'effective_date', 'expiration_date', 'governing_law', 'non_compete', 'notice_period', 'parties', 'renewal_term', 'termination_for_convenience', 'uncapped_liability']",
+        "unexpected keys: ['text']"
+      ],
+      "wrong_presence": [
+        "parties",
+        "agreement_date",
+        "effective_date",
+        "expiration_date",
+        "governing_law",
+        "renewal_term",
+        "notice_period",
+        "termination_for_convenience",
+        "cap_on_liability"
+      ]
+    },
+    {
+      "valid": true,
+      "errors": [],
+      "wrong_presence": [
+        "expiration_date",
+        "cap_on_liability"
+      ]
+    },
+    {
+      "valid": true,
+      "errors": [],
+      "wrong_presence": [
+        "expiration_date",
+        "cap_on_liability"
+      ]
+    },
+    {
+      "valid": false,
+      "errors": [
+        "missing keys: ['agreement_date', 'anti_assignment', 'cap_on_liability', 'effective_date', 'expiration_date', 'governing_law', 'non_compete', 'notice_period', 'parties', 'renewal_term', 'termination_for_convenience', 'uncapped_liability']",
+        "unexpected keys: ['text']"
+      ],
+      "wrong_presence": [
+        "parties",
+        "agreement_date",
+        "effective_date",
+        "expiration_date",
+        "governing_law",
+        "renewal_term",
+        "notice_period",
+        "cap_on_liability",
+        "anti_assignment"
+      ]
+    },
+    {
+      "valid": false,
+      "errors": [
+        "missing keys: ['agreement_date', 'anti_assignment', 'cap_on_liability', 'effective_date', 'expiration_date', 'governing_law', 'non_compete', 'notice_period', 'parties', 'renewal_term', 'termination_for_convenience', 'uncapped_liability']",
+        "unexpected keys: ['text']"
+      ],
+      "wrong_presence": [
+        "parties",
+        "agreement_date",
+        "effective_date",
+        "expiration_date",
+        "governing_law",
+        "renewal_term",
+        "notice_period",
+        "cap_on_liability",
+        "anti_assignment"
+      ]
+    },
+    {
+      "valid": false,
+      "errors": [
+        "missing keys: ['agreement_date', 'anti_assignment', 'cap_on_liability', 'effective_date', 'expiration_date', 'governing_law', 'non_compete', 'notice_period', 'parties', 'renewal_term', 'termination_for_convenience', 'uncapped_liability']",
+        "unexpected keys: ['text']"
+      ],
+      "wrong_presence": [
+        "parties",
+        "agreement_date",
+        "effective_date",
+        "expiration_date",
+        "governing_law",
+        "renewal_term",
+        "notice_period",
+        "termination_for_convenience",
+        "cap_on_liability",
+        "anti_assignment"
+      ]
+    },
+    {
+      "valid": false,
+      "errors": [
+        "missing keys: ['agreement_date', 'anti_assignment', 'cap_on_liability', 'effective_date', 'expiration_date', 'governing_law', 'non_compete', 'notice_period', 'parties', 'renewal_term', 'termination_for_convenience', 'uncapped_liability']",
+        "unexpected keys: ['text']"
+      ],
+      "wrong_presence": [
+        "parties",
+        "agreement_date",
+        "effective_date",
+        "expiration_date",
+        "governing_law",
+        "renewal_term",
+        "notice_period",
+        "termination_for_convenience",
+        "cap_on_liability",
+        "anti_assignment"
+      ]
+    },
+    {
+      "valid": false,
+      "errors": [
+        "anti_assignment: 'text' must be a non-empty string",
+        "cap_on_liability: 'text' must be a non-empty string",
+        "expiration_date: 'text' must be a non-empty string",
+        "non_compete: 'text' must be a non-empty string",
+        "notice_period: 'text' must be a non-empty string",
+        "renewal_term: 'text' must be a non-empty string",
+        "termination_for_convenience: 'text' must be a non-empty string",
+        "uncapped_liability: 'text' must be a non-empty string"
+      ],
+      "wrong_presence": [
+        "effective_date",
+        "renewal_term",
+        "notice_period",
+        "termination_for_convenience",
+        "cap_on_liability",
+        "uncapped_liability",
+        "non_compete",
+        "anti_assignment"
+      ]
+    },
+    {
+      "valid": false,
+      "errors": [
+        "anti_assignment: 'text' must be a non-empty string",
+        "cap_on_liability: 'text' must be a non-empty string",
+        "expiration_date: 'text' must be a non-empty string",
+        "non_compete: 'text' must be a non-empty string",
+        "notice_period: 'text' must be a non-empty string",
+        "renewal_term: 'text' must be a non-empty string",
+        "termination_for_convenience: 'text' must be a non-empty string",
+        "uncapped_liability: 'text' must be a non-empty string"
+      ],
+      "wrong_presence": [
+        "effective_date",
+        "renewal_term",
+        "notice_period",
+        "termination_for_convenience",
+        "cap_on_liability",
+        "uncapped_liability",
+        "non_compete",
+        "anti_assignment"
+      ]
+    },
+    {
+      "valid": false,
+      "errors": [
+        "anti_assignment: must be null or an object",
+        "governing_law: must be null or an object",
+        "termination_for_convenience: must be null or an object"
+      ],
+      "wrong_presence": [
+        "parties",
+        "agreement_date",
+        "effective_date"
+      ]
+    },
+    {
+      "valid": false,
+      "errors": [
+        "anti_assignment: must be null or an object",
+        "governing_law: must be null or an object",
+        "termination_for_convenience: must be null or an object"
+      ],
+      "wrong_presence": [
+        "parties",
+        "agreement_date",
+        "effective_date"
+      ]
+    },
+    {
+      "valid": true,
+      "errors": [],
+      "wrong_presence": [
+        "parties"
+      ]
+    },
+    {
+      "valid": true,
+      "errors": [],
+      "wrong_presence": [
+        "parties"
+      ]
+    },
+    {
+      "valid": true,
+      "errors": [],
+      "wrong_presence": [
+        "agreement_date",
+        "expiration_date",
+        "renewal_term",
+        "cap_on_liability",
+        "uncapped_liability"
+      ]
+    },
+    {
+      "valid": false,
+      "errors": [
+        "missing keys: ['agreement_date', 'anti_assignment', 'cap_on_liability', 'effective_date', 'expiration_date', 'governing_law', 'non_compete', 'notice_period', 'parties', 'renewal_term', 'termination_for_convenience', 'uncapped_liability']",
+        "unexpected keys: ['text']"
+      ],
+      "wrong_presence": [
+        "parties",
+        "agreement_date",
+        "expiration_date",
+        "governing_law",
+        "renewal_term",
+        "termination_for_convenience",
+        "cap_on_liability",
+        "anti_assignment"
+      ]
+    },
+    {
+      "valid": false,
+      "errors": [
+        "cap_on_liability: 'text' must be a non-empty string",
+        "expiration_date: 'text' must be a non-empty string",
+        "notice_period: 'text' must be a non-empty string",
+        "renewal_term: 'text' must be a non-empty string",
+        "uncapped_liability: 'text' must be a non-empty string"
+      ],
+      "wrong_presence": [
+        "renewal_term",
+        "notice_period"
+      ]
+    },
+    {
+      "valid": false,
+      "errors": [
+        "cap_on_liability: 'text' must be a non-empty string",
+        "expiration_date: 'text' must be a non-empty string",
+        "notice_period: 'text' must be a non-empty string",
+        "renewal_term: 'text' must be a non-empty string",
+        "uncapped_liability: 'text' must be a non-empty string"
+      ],
+      "wrong_presence": [
+        "renewal_term",
+        "notice_period"
+      ]
+    },
+    {
+      "valid": false,
+      "errors": [
+        "cap_on_liability: 'text' must be a non-empty string",
+        "non_compete: 'text' must be a non-empty string",
+        "notice_period: 'text' must be a non-empty string",
+        "renewal_term: 'text' must be a non-empty string",
+        "termination_for_convenience: 'text' must be a non-empty string",
+        "uncapped_liability: 'text' must be a non-empty string"
+      ],
+      "wrong_presence": [
+        "renewal_term",
+        "notice_period",
+        "termination_for_convenience",
+        "uncapped_liability",
+        "non_compete"
+      ]
+    },
+    {
+      "valid": true,
+      "errors": [],
+      "wrong_presence": [
+        "agreement_date",
+        "cap_on_liability"
+      ]
+    },
+    {
+      "valid": false,
+      "errors": [
+        "cap_on_liability: 'text' must be a non-empty string",
+        "expiration_date: 'text' must be a non-empty string",
+        "non_compete: 'text' must be a non-empty string",
+        "notice_period: 'text' must be a non-empty string",
+        "renewal_term: 'text' must be a non-empty string",
+        "termination_for_convenience: 'text' must be a non-empty string",
+        "uncapped_liability: 'text' must be a non-empty string"
+      ],
+      "wrong_presence": [
+        "effective_date",
+        "renewal_term",
+        "notice_period",
+        "termination_for_convenience",
+        "cap_on_liability",
+        "uncapped_liability",
+        "non_compete"
+      ]
+    },
+    {
+      "valid": true,
+      "errors": [],
+      "wrong_presence": [
+        "expiration_date"
+      ]
+    },
+    {
+      "valid": false,
+      "errors": [
+        "missing keys: ['agreement_date', 'anti_assignment', 'cap_on_liability', 'effective_date', 'expiration_date', 'governing_law', 'non_compete', 'notice_period', 'parties', 'renewal_term', 'termination_for_convenience', 'uncapped_liability']",
+        "unexpected keys: ['text']"
+      ],
+      "wrong_presence": [
+        "parties",
+        "agreement_date",
+        "effective_date"
+      ]
+    },
+    {
+      "valid": false,
+      "errors": [
+        "missing keys: ['agreement_date', 'anti_assignment', 'cap_on_liability', 'effective_date', 'expiration_date', 'governing_law', 'non_compete', 'notice_period', 'parties', 'renewal_term', 'termination_for_convenience', 'uncapped_liability']",
+        "unexpected keys: ['text']"
+      ],
+      "wrong_presence": [
+        "parties",
+        "agreement_date",
+        "effective_date"
+      ]
+    },
+    {
+      "valid": false,
+      "errors": [
+        "anti_assignment: 'text' must be a non-empty string",
+        "cap_on_liability: 'text' must be a non-empty string",
+        "effective_date: 'text' must be a non-empty string",
+        "expiration_date: 'text' must be a non-empty string",
+        "governing_law: 'text' must be a non-empty string",
+        "non_compete: 'text' must be a non-empty string",
+        "notice_period: 'text' must be a non-empty string",
+        "renewal_term: 'text' must be a non-empty string",
+        "termination_for_convenience: 'text' must be a non-empty string",
+        "uncapped_liability: 'text' must be a non-empty string"
+      ],
+      "wrong_presence": [
+        "effective_date",
+        "governing_law",
+        "renewal_term",
+        "notice_period",
+        "termination_for_convenience",
+        "cap_on_liability",
+        "uncapped_liability",
+        "non_compete",
+        "anti_assignment"
+      ]
+    },
+    {
+      "valid": false,
+      "errors": [
+        "anti_assignment: 'text' must be a non-empty string",
+        "cap_on_liability: 'text' must be a non-empty string",
+        "effective_date: 'text' must be a non-empty string",
+        "expiration_date: 'text' must be a non-empty string",
+        "governing_law: 'text' must be a non-empty string",
+        "non_compete: 'text' must be a non-empty string",
+        "notice_period: 'text' must be a non-empty string",
+        "renewal_term: 'text' must be a non-empty string",
+        "termination_for_convenience: 'text' must be a non-empty string",
+        "uncapped_liability: 'text' must be a non-empty string"
+      ],
+      "wrong_presence": [
+        "effective_date",
+        "governing_law",
+        "renewal_term",
+        "notice_period",
+        "termination_for_convenience",
+        "cap_on_liability",
+        "uncapped_liability",
+        "non_compete",
+        "anti_assignment"
+      ]
+    },
+    {
+      "valid": true,
+      "errors": [],
+      "wrong_presence": [
+        "expiration_date"
+      ]
+    },
+    {
+      "valid": true,
+      "errors": [],
+      "wrong_presence": [
+        "expiration_date"
+      ]
+    },
+    {
+      "valid": false,
+      "errors": [
+        "expiration_date: 'text' must be a non-empty string",
+        "non_compete: 'text' must be a non-empty string",
+        "uncapped_liability: 'text' must be a non-empty string"
+      ],
+      "wrong_presence": [
+        "notice_period",
+        "non_compete"
+      ]
+    },
+    {
+      "valid": false,
+      "errors": [
+        "expiration_date: 'text' must be a non-empty string",
+        "non_compete: 'text' must be a non-empty string",
+        "uncapped_liability: 'text' must be a non-empty string"
+      ],
+      "wrong_presence": [
+        "notice_period",
+        "non_compete"
+      ]
+    },
+    {
+      "valid": false,
+      "errors": [
+        "missing keys: ['agreement_date', 'anti_assignment', 'cap_on_liability', 'effective_date', 'expiration_date', 'governing_law', 'non_compete', 'notice_period', 'parties', 'renewal_term', 'termination_for_convenience', 'uncapped_liability']",
+        "unexpected keys: ['text']"
+      ],
+      "wrong_presence": [
+        "parties",
+        "agreement_date",
+        "effective_date",
+        "expiration_date",
+        "governing_law",
+        "renewal_term",
+        "notice_period",
+        "termination_for_convenience",
+        "cap_on_liability",
+        "uncapped_liability",
+        "anti_assignment"
+      ]
+    },
+    {
+      "valid": false,
+      "errors": [
+        "no JSON"
+      ],
+      "wrong_presence": [
+        "parties",
+        "agreement_date",
+        "governing_law",
+        "termination_for_convenience",
+        "anti_assignment"
+      ]
+    },
+    {
+      "valid": false,
+      "errors": [
+        "no JSON"
+      ],
+      "wrong_presence": [
+        "parties",
+        "agreement_date",
+        "governing_law",
+        "termination_for_convenience",
+        "anti_assignment"
+      ]
+    },
+    {
+      "valid": false,
+      "errors": [
+        "missing keys: ['agreement_date', 'anti_assignment', 'cap_on_liability', 'effective_date', 'expiration_date', 'governing_law', 'non_compete', 'notice_period', 'parties', 'renewal_term', 'termination_for_convenience', 'uncapped_liability']",
+        "unexpected keys: ['text']"
+      ],
+      "wrong_presence": [
+        "parties",
+        "agreement_date",
+        "effective_date",
+        "expiration_date",
+        "governing_law",
+        "termination_for_convenience",
+        "cap_on_liability",
+        "anti_assignment"
+      ]
+    },
+    {
+      "valid": false,
+      "errors": [
+        "missing keys: ['agreement_date', 'anti_assignment', 'cap_on_liability', 'effective_date', 'expiration_date', 'governing_law', 'non_compete', 'notice_period', 'parties', 'renewal_term', 'termination_for_convenience', 'uncapped_liability']",
+        "unexpected keys: ['text']"
+      ],
+      "wrong_presence": [
+        "parties",
+        "agreement_date",
+        "effective_date",
+        "expiration_date",
+        "governing_law",
+        "termination_for_convenience",
+        "cap_on_liability",
+        "anti_assignment"
+      ]
+    },
+    {
+      "valid": true,
+      "errors": [],
+      "wrong_presence": [
+        "expiration_date",
+        "termination_for_convenience",
+        "non_compete"
+      ]
+    },
+    {
+      "valid": false,
+      "errors": [
+        "missing keys: ['agreement_date', 'anti_assignment', 'cap_on_liability', 'effective_date', 'expiration_date', 'governing_law', 'non_compete', 'notice_period', 'parties', 'renewal_term', 'termination_for_convenience', 'uncapped_liability']",
+        "unexpected keys: ['text']"
+      ],
+      "wrong_presence": [
+        "parties",
+        "agreement_date",
+        "effective_date",
+        "expiration_date",
+        "governing_law",
+        "cap_on_liability",
+        "non_compete",
+        "anti_assignment"
+      ]
+    },
+    {
+      "valid": true,
+      "errors": [],
+      "wrong_presence": [
+        "uncapped_liability",
+        "anti_assignment"
+      ]
+    },
+    {
+      "valid": true,
+      "errors": [],
+      "wrong_presence": [
+        "anti_assignment"
+      ]
+    },
+    {
+      "valid": false,
+      "errors": [
+        "missing keys: ['agreement_date', 'anti_assignment', 'cap_on_liability', 'effective_date', 'expiration_date', 'governing_law', 'non_compete', 'notice_period', 'parties', 'renewal_term', 'termination_for_convenience', 'uncapped_liability']",
+        "unexpected keys: ['text']"
+      ],
+      "wrong_presence": [
+        "parties",
+        "agreement_date",
+        "effective_date",
+        "expiration_date",
+        "governing_law",
+        "renewal_term",
+        "notice_period",
+        "termination_for_convenience",
+        "cap_on_liability",
+        "uncapped_liability",
+        "anti_assignment"
+      ]
+    },
+    {
+      "valid": true,
+      "errors": [],
+      "wrong_presence": [
+        "non_compete"
+      ]
+    },
+    {
+      "valid": true,
+      "errors": [],
+      "wrong_presence": [
+        "non_compete"
+      ]
+    },
+    {
+      "valid": false,
+      "errors": [
+        "missing keys: ['agreement_date', 'anti_assignment', 'cap_on_liability', 'effective_date', 'expiration_date', 'governing_law', 'non_compete', 'notice_period', 'parties', 'renewal_term', 'termination_for_convenience', 'uncapped_liability']",
+        "unexpected keys: ['text']"
+      ],
+      "wrong_presence": [
+        "parties",
+        "agreement_date",
+        "effective_date",
+        "expiration_date",
+        "governing_law",
+        "renewal_term",
+        "termination_for_convenience",
+        "cap_on_liability",
+        "uncapped_liability",
+        "anti_assignment"
+      ]
+    },
+    {
+      "valid": false,
+      "errors": [
+        "missing keys: ['agreement_date', 'anti_assignment', 'cap_on_liability', 'effective_date', 'expiration_date', 'governing_law', 'non_compete', 'notice_period', 'parties', 'renewal_term', 'termination_for_convenience', 'uncapped_liability']",
+        "unexpected keys: ['text']"
+      ],
+      "wrong_presence": [
+        "parties",
+        "agreement_date",
+        "effective_date",
+        "expiration_date",
+        "governing_law",
+        "renewal_term",
+        "termination_for_convenience",
+        "cap_on_liability",
+        "uncapped_liability",
+        "anti_assignment"
+      ]
+    },
+    {
+      "valid": false,
+      "errors": [
+        "missing keys: ['agreement_date', 'anti_assignment', 'cap_on_liability', 'effective_date', 'expiration_date', 'governing_law', 'non_compete', 'notice_period', 'parties', 'renewal_term', 'termination_for_convenience', 'uncapped_liability']",
+        "unexpected keys: ['text']"
+      ],
+      "wrong_presence": [
+        "parties",
+        "agreement_date",
+        "effective_date",
+        "expiration_date",
+        "governing_law",
+        "cap_on_liability",
+        "anti_assignment"
+      ]
+    },
+    {
+      "valid": false,
+      "errors": [
+        "missing keys: ['agreement_date', 'anti_assignment', 'cap_on_liability', 'effective_date', 'expiration_date', 'governing_law', 'non_compete', 'notice_period', 'parties', 'renewal_term', 'termination_for_convenience', 'uncapped_liability']",
+        "unexpected keys: ['text']"
+      ],
+      "wrong_presence": [
+        "parties",
+        "agreement_date",
+        "effective_date",
+        "expiration_date",
+        "governing_law",
+        "cap_on_liability",
+        "anti_assignment"
+      ]
+    },
+    {
+      "valid": false,
+      "errors": [
+        "agreement_date: must be null or an object",
+        "effective_date: must be null or an object",
+        "governing_law: must be null or an object",
+        "parties: must be null or an object"
+      ],
+      "wrong_presence": []
+    },
+    {
+      "valid": false,
+      "errors": [
+        "agreement_date: must be null or an object",
+        "effective_date: must be null or an object",
+        "governing_law: must be null or an object",
+        "parties: must be null or an object"
+      ],
+      "wrong_presence": []
+    },
+    {
+      "valid": true,
+      "errors": [],
+      "wrong_presence": [
+        "termination_for_convenience",
+        "cap_on_liability"
+      ]
+    },
+    {
+      "valid": true,
+      "errors": [],
+      "wrong_presence": [
+        "termination_for_convenience",
+        "cap_on_liability"
+      ]
+    },
+    {
+      "valid": false,
+      "errors": [
+        "missing keys: ['agreement_date', 'anti_assignment', 'cap_on_liability', 'effective_date', 'expiration_date', 'governing_law', 'non_compete', 'notice_period', 'parties', 'renewal_term', 'termination_for_convenience', 'uncapped_liability']",
+        "unexpected keys: ['text']"
+      ],
+      "wrong_presence": [
+        "parties",
+        "agreement_date",
+        "effective_date",
+        "governing_law",
+        "termination_for_convenience",
+        "cap_on_liability",
+        "anti_assignment"
+      ]
+    },
+    {
+      "valid": false,
+      "errors": [
+        "missing keys: ['agreement_date', 'anti_assignment', 'cap_on_liability', 'effective_date', 'expiration_date', 'governing_law', 'non_compete', 'notice_period', 'parties', 'renewal_term', 'termination_for_convenience', 'uncapped_liability']",
+        "unexpected keys: ['text']"
+      ],
+      "wrong_presence": [
+        "parties",
+        "agreement_date",
+        "effective_date",
+        "governing_law",
+        "termination_for_convenience",
+        "cap_on_liability",
+        "anti_assignment"
+      ]
+    },
+    {
+      "valid": true,
+      "errors": [],
+      "wrong_presence": [
+        "effective_date",
+        "expiration_date",
+        "renewal_term",
+        "cap_on_liability"
+      ]
+    },
+    {
+      "valid": true,
+      "errors": [],
+      "wrong_presence": [
+        "effective_date",
+        "expiration_date",
+        "renewal_term",
+        "cap_on_liability"
+      ]
+    },
+    {
+      "valid": true,
+      "errors": [],
+      "wrong_presence": [
+        "expiration_date",
+        "non_compete"
+      ]
+    },
+    {
+      "valid": true,
+      "errors": [],
+      "wrong_presence": [
+        "expiration_date",
+        "non_compete"
+      ]
+    },
+    {
+      "valid": true,
+      "errors": [],
+      "wrong_presence": []
+    },
+    {
+      "valid": true,
+      "errors": [],
+      "wrong_presence": [
+        "termination_for_convenience"
+      ]
+    },
+    {
+      "valid": false,
+      "errors": [
+        "no JSON"
+      ],
+      "wrong_presence": [
+        "parties",
+        "agreement_date",
+        "effective_date",
+        "expiration_date",
+        "governing_law",
+        "cap_on_liability",
+        "anti_assignment"
+      ]
+    },
+    {
+      "valid": false,
+      "errors": [
+        "no JSON"
+      ],
+      "wrong_presence": [
+        "parties",
+        "agreement_date",
+        "effective_date",
+        "expiration_date",
+        "governing_law",
+        "cap_on_liability",
+        "anti_assignment"
+      ]
+    },
+    {
+      "valid": false,
+      "errors": [
+        "missing keys: ['agreement_date', 'anti_assignment', 'cap_on_liability', 'effective_date', 'expiration_date', 'governing_law', 'non_compete', 'notice_period', 'parties', 'renewal_term', 'termination_for_convenience', 'uncapped_liability']",
+        "unexpected keys: ['text']"
+      ],
+      "wrong_presence": [
+        "parties",
+        "agreement_date",
+        "governing_law"
+      ]
+    },
+    {
+      "valid": false,
+      "errors": [
+        "missing keys: ['agreement_date', 'anti_assignment', 'cap_on_liability', 'effective_date', 'expiration_date', 'governing_law', 'non_compete', 'notice_period', 'parties', 'renewal_term', 'termination_for_convenience', 'uncapped_liability']",
+        "unexpected keys: ['text']"
+      ],
+      "wrong_presence": [
+        "parties",
+        "agreement_date",
+        "governing_law"
+      ]
+    },
+    {
+      "valid": true,
+      "errors": [],
+      "wrong_presence": []
+    },
+    {
+      "valid": true,
+      "errors": [],
+      "wrong_presence": []
+    },
+    {
+      "valid": false,
+      "errors": [
+        "cap_on_liability: 'text' must be a non-empty string",
+        "expiration_date: 'text' must be a non-empty string",
+        "non_compete: 'text' must be a non-empty string",
+        "notice_period: 'text' must be a non-empty string",
+        "renewal_term: 'text' must be a non-empty string",
+        "termination_for_convenience: 'text' must be a non-empty string",
+        "uncapped_liability: 'text' must be a non-empty string"
+      ],
+      "wrong_presence": [
+        "renewal_term",
+        "notice_period",
+        "termination_for_convenience",
+        "uncapped_liability",
+        "non_compete"
+      ]
+    },
+    {
+      "valid": false,
+      "errors": [
+        "agreement_date: must be null or an object",
+        "anti_assignment: must be null or an object",
+        "effective_date: must be null or an object",
+        "expiration_date: must be null or an object",
+        "governing_law: must be null or an object",
+        "parties: must be null or an object"
+      ],
+      "wrong_presence": [
+        "cap_on_liability"
+      ]
+    },
+    {
+      "valid": true,
+      "errors": [],
+      "wrong_presence": [
+        "expiration_date",
+        "renewal_term"
+      ]
+    },
+    {
+      "valid": false,
+      "errors": [
+        "anti_assignment: must be null or an object",
+        "effective_date: must be null or an object",
+        "governing_law: must be null or an object",
+        "parties: must be null or an object"
+      ],
+      "wrong_presence": [
+        "expiration_date"
+      ]
+    }
+  ]
+}

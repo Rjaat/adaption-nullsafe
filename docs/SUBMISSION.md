@@ -32,11 +32,11 @@ distinguishes "absent" from "present", and a way to measure that.
 
 | Metric | Base Qwen3.5-4B | NullSafe | Δ |
 |---|---|---|---|
-| schema_valid | [ ] | [ ] | [ ] |
-| presence_f1 | [ ] | [ ] | [ ] |
-| abstention_recall | [ ] | [ ] | [ ] |
-| hallucination_rate | [ ] | [ ] | [ ] |
-| trap hallucination_rate | [ ] | [ ] | [ ] |
+| schema_valid | 0.377 | **1.000** | +0.623 |
+| presence_f1 | 0.552 | **0.939** | +0.387 |
+| abstention_recall | 0.830 | **0.895** | +0.065 |
+| hallucination_rate | 0.170 | **0.105** | −0.065 |
+| trap hallucination_rate | 0.194 | **0.108** | −0.086 |
 
 ## Links
 

@@ -1,0 +1,515 @@
+{
+  "rows": 53,
+  "schema_valid_rate": 1.0,
+  "micro": {
+    "tp": 344,
+    "fp": 29,
+    "fn": 16,
+    "precision": 0.9222520107238605,
+    "recall": 0.9555555555555556,
+    "f1": 0.9386084583901775
+  },
+  "abstention_recall": 0.894927536231884,
+  "hallucination_rate": 0.10507246376811594,
+  "evidence_support_rate": 0.9839142091152815,
+  "value_match_rate": 0.7645348837209303,
+  "fields": {
+    "parties": {
+      "tp": 53,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "gold_absent": 0,
+      "abstention_recall": null,
+      "hallucination_rate": null,
+      "evidence_support_rate": 1.0,
+      "value_match_rate": 0.3584905660377358
+    },
+    "agreement_date": {
+      "tp": 48,
+      "fp": 5,
+      "fn": 0,
+      "precision": 0.9056603773584906,
+      "recall": 1.0,
+      "f1": 0.9504950495049505,
+      "gold_absent": 5,
+      "abstention_recall": 0.0,
+      "hallucination_rate": 1.0,
+      "evidence_support_rate": 1.0,
+      "value_match_rate": 0.8958333333333334
+    },
+    "effective_date": {
+      "tp": 40,
+      "fp": 2,
+      "fn": 0,
+      "precision": 0.9523809523809523,
+      "recall": 1.0,
+      "f1": 0.975609756097561,
+      "gold_absent": 13,
+      "abstention_recall": 0.8461538461538461,
+      "hallucination_rate": 0.15384615384615385,
+      "evidence_support_rate": 1.0,
+      "value_match_rate": 0.925
+    },
+    "expiration_date": {
+      "tp": 40,
+      "fp": 8,
+      "fn": 0,
+      "precision": 0.8333333333333334,
+      "recall": 1.0,
+      "f1": 0.9090909090909091,
+      "gold_absent": 13,
+      "abstention_recall": 0.38461538461538464,
+      "hallucination_rate": 0.6153846153846154,
+      "evidence_support_rate": 1.0,
+      "value_match_rate": 0.85
+    },
+    "governing_law": {
+      "tp": 43,
+      "fp": 1,
+      "fn": 0,
+      "precision": 0.9772727272727273,
+      "recall": 1.0,
+      "f1": 0.9885057471264368,
+      "gold_absent": 10,
+      "abstention_recall": 0.9,
+      "hallucination_rate": 0.1,
+      "evidence_support_rate": 1.0,
+      "value_match_rate": 0.9302325581395349
+    },
+    "renewal_term": {
+      "tp": 16,
+      "fp": 2,
+      "fn": 2,
+      "precision": 0.8888888888888888,
+      "recall": 0.8888888888888888,
+      "f1": 0.8888888888888888,
+      "gold_absent": 35,
+      "abstention_recall": 0.9428571428571428,
+      "hallucination_rate": 0.05714285714285714,
+      "evidence_support_rate": 0.8888888888888888,
+      "value_match_rate": 0.9375
+    },
+    "notice_period": {
+      "tp": 11,
+      "fp": 3,
+      "fn": 1,
+      "precision": 0.7857142857142857,
+      "recall": 0.9166666666666666,
+      "f1": 0.8461538461538461,
+      "gold_absent": 41,
+      "abstention_recall": 0.926829268292683,
+      "hallucination_rate": 0.07317073170731707,
+      "evidence_support_rate": 0.9285714285714286,
+      "value_match_rate": 0.9090909090909091
+    },
+    "termination_for_convenience": {
+      "tp": 20,
+      "fp": 2,
+      "fn": 3,
+      "precision": 0.9090909090909091,
+      "recall": 0.8695652173913043,
+      "f1": 0.888888888888889,
+      "gold_absent": 30,
+      "abstention_recall": 0.9333333333333333,
+      "hallucination_rate": 0.06666666666666667,
+      "evidence_support_rate": 1.0,
+      "value_match_rate": 0.8
+    },
+    "cap_on_liability": {
+      "tp": 23,
+      "fp": 0,
+      "fn": 6,
+      "precision": 1.0,
+      "recall": 0.7931034482758621,
+      "f1": 0.8846153846153846,
+      "gold_absent": 24,
+      "abstention_recall": 1.0,
+      "hallucination_rate": 0.0,
+      "evidence_support_rate": 0.9565217391304348,
+      "value_match_rate": 0.7391304347826086
+    },
+    "uncapped_liability": {
+      "tp": 10,
+      "fp": 3,
+      "fn": 1,
+      "precision": 0.7692307692307693,
+      "recall": 0.9090909090909091,
+      "f1": 0.8333333333333333,
+      "gold_absent": 42,
+      "abstention_recall": 0.9285714285714286,
+      "hallucination_rate": 0.07142857142857142,
+      "evidence_support_rate": 0.9230769230769231,
+      "value_match_rate": 0.8
+    },
+    "non_compete": {
+      "tp": 4,
+      "fp": 3,
+      "fn": 3,
+      "precision": 0.5714285714285714,
+      "recall": 0.5714285714285714,
+      "f1": 0.5714285714285714,
+      "gold_absent": 46,
+      "abstention_recall": 0.9347826086956522,
+      "hallucination_rate": 0.06521739130434782,
+      "evidence_support_rate": 0.8571428571428571,
+      "value_match_rate": 0.75
+    },
+    "anti_assignment": {
+      "tp": 36,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "gold_absent": 17,
+      "abstention_recall": 1.0,
+      "hallucination_rate": 0.0,
+      "evidence_support_rate": 1.0,
+      "value_match_rate": 0.5833333333333334
+    }
+  },
+  "detail": [
+    {
+      "valid": true,
+      "errors": [],
+      "wrong_presence": []
+    },
+    {
+      "valid": true,
+      "errors": [],
+      "wrong_presence": [
+        "cap_on_liability"
+      ]
+    },
+    {
+      "valid": true,
+      "errors": [],
+      "wrong_presence": []
+    },
+    {
+      "valid": true,
+      "errors": [],
+      "wrong_presence": [
+        "notice_period",
+        "termination_for_convenience",
+        "non_compete"
+      ]
+    },
+    {
+      "valid": true,
+      "errors": [],
+      "wrong_presence": [
+        "uncapped_liability"
+      ]
+    },
+    {
+      "valid": true,
+      "errors": [],
+      "wrong_presence": [
+        "effective_date"
+      ]
+    },
+    {
+      "valid": true,
+      "errors": [],
+      "wrong_presence": [
+        "expiration_date"
+      ]
+    },
+    {
+      "valid": true,
+      "errors": [],
+      "wrong_presence": [
+        "agreement_date"
+      ]
+    },
+    {
+      "valid": true,
+      "errors": [],
+      "wrong_presence": [
+        "renewal_term",
+        "uncapped_liability"
+      ]
+    },
+    {
+      "valid": true,
+      "errors": [],
+      "wrong_presence": []
+    },
+    {
+      "valid": true,
+      "errors": [],
+      "wrong_presence": []
+    },
+    {
+      "valid": true,
+      "errors": [],
+      "wrong_presence": []
+    },
+    {
+      "valid": true,
+      "errors": [],
+      "wrong_presence": []
+    },
+    {
+      "valid": true,
+      "errors": [],
+      "wrong_presence": []
+    },
+    {
+      "valid": true,
+      "errors": [],
+      "wrong_presence": []
+    },
+    {
+      "valid": true,
+      "errors": [],
+      "wrong_presence": []
+    },
+    {
+      "valid": true,
+      "errors": [],
+      "wrong_presence": []
+    },
+    {
+      "valid": true,
+      "errors": [],
+      "wrong_presence": [
+        "expiration_date"
+      ]
+    },
+    {
+      "valid": true,
+      "errors": [],
+      "wrong_presence": []
+    },
+    {
+      "valid": true,
+      "errors": [],
+      "wrong_presence": [
+        "termination_for_convenience",
+        "uncapped_liability",
+        "non_compete"
+      ]
+    },
+    {
+      "valid": true,
+      "errors": [],
+      "wrong_presence": [
+        "expiration_date"
+      ]
+    },
+    {
+      "valid": true,
+      "errors": [],
+      "wrong_presence": []
+    },
+    {
+      "valid": true,
+      "errors": [],
+      "wrong_presence": [
+        "non_compete"
+      ]
+    },
+    {
+      "valid": true,
+      "errors": [],
+      "wrong_presence": [
+        "notice_period"
+      ]
+    },
+    {
+      "valid": true,
+      "errors": [],
+      "wrong_presence": [
+        "cap_on_liability"
+      ]
+    },
+    {
+      "valid": true,
+      "errors": [],
+      "wrong_presence": [
+        "expiration_date"
+      ]
+    },
+    {
+      "valid": true,
+      "errors": [],
+      "wrong_presence": [
+        "termination_for_convenience",
+        "cap_on_liability"
+      ]
+    },
+    {
+      "valid": true,
+      "errors": [],
+      "wrong_presence": [
+        "expiration_date"
+      ]
+    },
+    {
+      "valid": true,
+      "errors": [],
+      "wrong_presence": [
+        "agreement_date",
+        "renewal_term",
+        "cap_on_liability"
+      ]
+    },
+    {
+      "valid": true,
+      "errors": [],
+      "wrong_presence": [
+        "non_compete"
+      ]
+    },
+    {
+      "valid": true,
+      "errors": [],
+      "wrong_presence": []
+    },
+    {
+      "valid": true,
+      "errors": [],
+      "wrong_presence": [
+        "renewal_term"
+      ]
+    },
+    {
+      "valid": true,
+      "errors": [],
+      "wrong_presence": [
+        "effective_date",
+        "expiration_date"
+      ]
+    },
+    {
+      "valid": true,
+      "errors": [],
+      "wrong_presence": []
+    },
+    {
+      "valid": true,
+      "errors": [],
+      "wrong_presence": []
+    },
+    {
+      "valid": true,
+      "errors": [],
+      "wrong_presence": [
+        "agreement_date",
+        "renewal_term"
+      ]
+    },
+    {
+      "valid": true,
+      "errors": [],
+      "wrong_presence": []
+    },
+    {
+      "valid": true,
+      "errors": [],
+      "wrong_presence": []
+    },
+    {
+      "valid": true,
+      "errors": [],
+      "wrong_presence": [
+        "expiration_date",
+        "non_compete"
+      ]
+    },
+    {
+      "valid": true,
+      "errors": [],
+      "wrong_presence": []
+    },
+    {
+      "valid": true,
+      "errors": [],
+      "wrong_presence": [
+        "termination_for_convenience",
+        "cap_on_liability",
+        "non_compete"
+      ]
+    },
+    {
+      "valid": true,
+      "errors": [],
+      "wrong_presence": []
+    },
+    {
+      "valid": true,
+      "errors": [],
+      "wrong_presence": [
+        "cap_on_liability"
+      ]
+    },
+    {
+      "valid": true,
+      "errors": [],
+      "wrong_presence": []
+    },
+    {
+      "valid": true,
+      "errors": [],
+      "wrong_presence": [
+        "agreement_date"
+      ]
+    },
+    {
+      "valid": true,
+      "errors": [],
+      "wrong_presence": []
+    },
+    {
+      "valid": true,
+      "errors": [],
+      "wrong_presence": []
+    },
+    {
+      "valid": true,
+      "errors": [],
+      "wrong_presence": [
+        "expiration_date",
+        "notice_period"
+      ]
+    },
+    {
+      "valid": true,
+      "errors": [],
+      "wrong_presence": [
+        "agreement_date",
+        "governing_law",
+        "notice_period"
+      ]
+    },
+    {
+      "valid": true,
+      "errors": [],
+      "wrong_presence": []
+    },
+    {
+      "valid": true,
+      "errors": [],
+      "wrong_presence": []
+    },
+    {
+      "valid": true,
+      "errors": [],
+      "wrong_presence": [
+        "termination_for_convenience"
+      ]
+    },
+    {
+      "valid": true,
+      "errors": [],
+      "wrong_presence": [
+        "uncapped_liability"
+      ]
+    }
+  ]
+}
