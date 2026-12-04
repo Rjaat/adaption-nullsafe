@@ -22,6 +22,7 @@
 | Run config | LoRA r=16, 1 epoch, lr 5e-5, all-linear, max_iterations=1 |
 | CUAD source | `data/raw/cuad/data/CUADv1.json` (510 contracts) |
 | Local repo | `~/Documents/Projects/adaption-nullsafe` |
+| GitHub repo | https://github.com/Rjaat/adaption-nullsafe (private) |
 | Entrant | **Rajesh Kumar Jat** · `rajgadhwal99@gmail.com` |
 | Eval endpoint | `http://10.10.5.114:8000/v1` (base `Qwen/Qwen3.5-4B`, `max_model_len=65536`) |
 | Modal `serve_base` | `https://rajgadhwal99--nullsafe-vllm-serve-base.us-east.modal.run/v1` |
