@@ -1,0 +1,5 @@
+# Core runtime (the eval/data code itself is stdlib-only).
+adaption>=0.20.0
+
+# Optional, only for the release/merge step on a GPU machine:
+#   pip install torch peft transformers huggingface_hub vllm

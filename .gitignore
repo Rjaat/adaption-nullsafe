@@ -7,6 +7,10 @@
 data/*
 !data/README.md
 
+# results (reports are committed selectively)
+results/*
+!results/README.md
+
 # models / outputs
 models/
 outputs/

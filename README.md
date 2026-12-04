@@ -1,69 +1,133 @@
-# NullSafe — contract clause extraction that refuses to guess
+# NullSafe
+
+> A contract reviewer that says **"not stated"** instead of guessing.
 
 Submission for the **Adaptive Intelligence Challenge** (Adaption × HackCulture, 2026).
 
-> A 4B model that extracts high-value clauses from contracts and outputs **`null`** when a
-> clause is absent — instead of inventing a plausible one. Headline metric: **hallucination
-> rate** and **abstention recall**, not just F1.
+A 4B model extracts 12 high-value clauses from a contract and returns `null` when a
+clause is absent. We measure **hallucination rate** and **abstention recall**, not just
+F1, because in contract review a fabricated clause is worse than a missing one.
 
-## Why this exists
+**Start here → [`STATE.md`](STATE.md)** (live phase, IDs, next action).
+**New machine → [`SETUP.md`](SETUP.md)**.
 
-General models are trained to always answer. On legal documents that is the wrong behaviour:
-a fabricated indemnity cap or a guessed governing law is worse than saying "not stated".
-NullSafe is trained on presence/absence labels plus adversarial **trap** examples, so the
-model learns that a nearby mention is not the same as this contract's clause.
-
-## What is judged (and how we hit it)
-
-| Criterion | Our evidence |
-|---|---|
-| Measurable improvement over baseline | Base model vs tuned on the same held-out harness |
-| Dataset quality & originality | CUAD-derived gold labels + synthetic trap negatives, documented pipeline |
-| Real-world applicability | Contract review / legal ops; abstention is the core product value |
-| Use of Adaptive Data / AutoScientist / Visualize | Forge + Blueprint policy, AutoScientist SFT, Visualize for data QA |
-| Open release quality | Merged open weights on HF **and** Kaggle, model card, one-command eval |
-
-## Task contract
-
-Input: contract text (≤ ~4k tokens). Output: one JSON object with 12 fixed keys.
-Each value is either:
-
-```json
-null
-```
-or
-```json
-{"text": "<verbatim span from the contract>"}
-```
-
-`null` means **the clause is not present in this document**. It never means "unknown".
-
-## Repo layout
-
-```text
-schema/contract_clauses.json   # 12 fields + CUAD category mapping
-src/nullsafe/schema.py         # load + validate outputs
-src/nullsafe/scorer.py         # schema-valid, presence F1, abstention, hallucination
-src/nullsafe/traps.py          # adversarial trap splits
-src/nullsafe/build_dataset.py  # CUAD -> instruction rows, leak-free splits
-src/nullsafe/prompts.py        # system/user prompt
-scripts/baseline.py            # score any OpenAI-compatible endpoint
-tests/                         # unit tests (stdlib unittest)
-```
-
-## Quick start
-
-```bash
-make test          # run the scorer/schema unit tests
-make dataset CUAD=/path/to/CUAD_v1.json   # build data/ rows + splits
-```
-
-No secrets live in this repo. `.env` is gitignored; see `.env.example`.
+---
 
 ## Status
 
-- [x] Schema + eval harness
-- [x] Dataset converter (CUAD) + trap generator
-- [ ] Build ≥1,000 SFT rows, baseline the base model
-- [ ] Adaption: Adaptive Data → AutoScientist SFT → Visualize
-- [ ] Merge LoRA, release HF + Kaggle, submit
+| | |
+|---|---|
+| Phase | first AutoScientist run |
+| Dataset | 1,003 SFT rows, uploaded (`bc6b9df4…`) |
+| Run | `31d150c1…` |
+| Base model | `Qwen/Qwen3.5-4B` |
+| Submission window | 10–17 Dec 2026 |
+
+## Resume on any machine
+
+```bash
+git clone <repo-url> adaption-nullsafe && cd adaption-nullsafe
+cp .env.example .env        # add ADAPTION_API_KEY
+make bootstrap              # venv + deps + tests
+make dataset                # CUAD -> splits -> 1,003-row SFT export
+make status                 # prints STATE.md
+```
+
+Then do the first unchecked item in `STATE.md`.
+
+## Pipeline
+
+```text
+CUAD v1 (510 contracts)
+   │  build_dataset.py        map 41 categories -> 12 fields, split by contract
+   ▼
+403 train / 52 val / 55 test  (+ 104 trap rows in test)
+   │  prepare_adaption.py     add 401 teaser + 199 negation traps
+   ▼
+1,003 instruction/response rows
+   │  upload_dataset.py       raw dataset on Adaption
+   ▼
+AutoScientist SFT (Qwen3.5-4B, LoRA r16)
+   │  download_checkpoint.py
+   ▼
+merged weights -> Hugging Face + Kaggle
+   │  baseline.py             same harness for base and tuned
+   ▼
+results/REPORT.md
+```
+
+## Repository map
+
+```text
+README.md                     you are here
+STATE.md                      live state — read after cloning
+SETUP.md                      new-machine setup + troubleshooting
+PLAN.md                       scope, metrics, timeline, risks
+ATTRIBUTION.md                CUAD licence + citations
+
+schema/contract_clauses.json  12 fields + CUAD category map
+src/nullsafe/
+  schema.py                   output validation
+  prompts.py                  system prompt, flat instruction
+  scorer.py                   presence F1, abstention, hallucination, evidence
+  traps.py                    teaser + negation generators
+  build_dataset.py            CUAD -> rows, leak-free splits
+scripts/
+  bootstrap.sh                idempotent env setup
+  download_cuad.sh            fetch + extract CUAD
+  prepare_adaption.py         build the SFT export
+  upload_dataset.py           raw upload to Adaption
+  train_adaption.py           launch + poll AutoScientist
+  download_checkpoint.py      fetch the best checkpoint
+  baseline.py                 score any OpenAI-compatible endpoint
+tests/test_nullsafe.py        18 unit tests
+
+docs/
+  DATA-DESIGN.md              labels, splits, traps, limitations
+  RUNBOOK-ADAPTION.md         exact API steps + gotchas
+  EVAL.md                     how to serve a model and score it
+  MODEL-CARD.md               release template
+  SUBMISSION.md               HackCulture form draft
+results/                      reports and predictions (gitignored except README)
+data/                         generated data (gitignored)
+```
+
+## Commands
+
+| Command | Does |
+|---|---|
+| `make bootstrap` | venv, deps, `.env` check, tests |
+| `make status` | prints `STATE.md` |
+| `make test` | 18 unit tests |
+| `make dataset` | CUAD + splits + SFT export |
+| `make upload FILE=... NAME=...` | raw dataset to Adaption |
+| `make train DATASET_ID=... [ITERS=1]` | AutoScientist run |
+| `make checkpoint RUN_ID=...` | download + extract best checkpoint |
+| `make baseline EVAL=data/test.jsonl` | score a model endpoint |
+
+## Evaluation
+
+Base and tuned are scored with the **same** file and harness:
+
+```bash
+export BASELINE_BASE_URL=http://<gpu-host>:8000/v1
+export BASELINE_MODEL=Qwen/Qwen3.5-4B
+python scripts/baseline.py --eval data/test.jsonl --out data/preds_base.jsonl
+python scripts/baseline.py --eval data/test_traps.jsonl --out data/preds_base_traps.jsonl
+```
+
+See `docs/EVAL.md`. No GPU on the dev workstation; a reachable vLLM URL is enough
+(never share SSH credentials).
+
+## Rules that shape this repo
+
+- HackCulture entry is **individual**; one person registers and submits.
+- Work must be **original and created for this challenge** — this repo does not reuse the
+  Halo submission or its history.
+- The final model must be **open weights on both Hugging Face and Kaggle**, with a model
+  card and reproducible results.
+- No secrets in git. `.env` is ignored; see `.env.example`.
+
+## Attribution
+
+Data derived from CUAD v1 (CC BY 4.0). See [`ATTRIBUTION.md`](ATTRIBUTION.md).
