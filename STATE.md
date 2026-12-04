@@ -24,6 +24,8 @@
 | Local repo | `~/Documents/Projects/adaption-nullsafe` |
 | Entrant | **Rajesh Kumar Jat** · `rajgadhwal99@gmail.com` |
 | Eval endpoint | `http://10.10.5.114:8000/v1` (base `Qwen/Qwen3.5-4B`, `max_model_len=65536`) |
+| Modal `serve_base` | `https://rajgadhwal99--nullsafe-vllm-serve-base.us-east.modal.run/v1` |
+| Modal `serve_tuned` | `https://rajgadhwal99--nullsafe-vllm-serve-tuned.us-east.modal.run/v1` (model id `nullsafe`) |
 | HackCulture entry | ⬜ not submitted (window 10–17 Dec) |
 
 ## Next actions
@@ -61,7 +63,7 @@
 | 2026-12-04 | Base eval on A100 | partial: 25/53 contracts, endpoint dropped (connection refused) |
 | 2026-12-04 | Eval resume support | added; reruns continue from saved ids instead of restarting |
 | 2026-12-04 | vLLM adapter copy | `models/nullsafe-adapter` (base name rewritten to `Qwen/Qwen3.5-4B`) |
-| 2026-12-04 | Modal deploy | `serve_base` + `serve_tuned` building |
+| 2026-12-04 | Modal deploy | `serve_base` + `serve_tuned` deployed (A100-80GB, scale-to-zero 20 min) |
 
 ## Decisions
 
