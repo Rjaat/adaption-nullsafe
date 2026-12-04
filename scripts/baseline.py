@@ -22,6 +22,16 @@ from nullsafe.scorer import score_records  # noqa: E402
 from nullsafe.schema import load_schema  # noqa: E402
 
 
+class _NoRedirect(urllib.request.HTTPRedirectHandler):
+    """Surface 3xx to the caller so we can preserve POST (Modal needs this)."""
+
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        return None
+
+
+_OPENER = urllib.request.build_opener(_NoRedirect)
+
+
 def call(base_url: str, api_key: str, model: str, msgs: list[dict], timeout: int,
          max_tokens: int = 2048, no_think: bool = True, retries: int = 3) -> str:
     body = json.dumps({
@@ -31,19 +41,28 @@ def call(base_url: str, api_key: str, model: str, msgs: list[dict], timeout: int
         "max_tokens": max_tokens,
         **({"chat_template_kwargs": {"enable_thinking": False}} if no_think else {}),
     }).encode()
-    req = urllib.request.Request(
-        base_url.rstrip("/") + "/chat/completions",
-        data=body,
-        headers={"Content-Type": "application/json", "Authorization": f"Bearer {api_key}"},
-        method="POST",
-    )
+    headers = {"Content-Type": "application/json", "Authorization": f"Bearer {api_key}"}
+    url = base_url.rstrip("/") + "/chat/completions"
+
     last = None
     for attempt in range(retries):
         try:
-            with urllib.request.urlopen(req, timeout=timeout) as resp:
-                data = json.loads(resp.read())
-            return data["choices"][0]["message"]["content"]
-        except (urllib.error.URLError, TimeoutError, KeyError) as exc:
+            # Modal returns 303 to a browser loading page while a container starts.
+            # That Location is GET-only, so the correct client behaviour is to wait
+            # and retry the original POST, not to follow it.
+            for _ in range(60):
+                req = urllib.request.Request(url, data=body, headers=headers, method="POST")
+                try:
+                    with _OPENER.open(req, timeout=timeout) as resp:
+                        data = json.loads(resp.read())
+                    return data["choices"][0]["message"]["content"]
+                except urllib.error.HTTPError as exc:
+                    if exc.code in (301, 302, 303, 307, 308):
+                        time.sleep(5)
+                        continue
+                    raise
+            raise RuntimeError("container did not become ready")
+        except (urllib.error.URLError, TimeoutError, KeyError, RuntimeError) as exc:
             last = exc
             time.sleep(2 * (attempt + 1))
     raise RuntimeError(f"request failed after {retries} attempts: {last}")

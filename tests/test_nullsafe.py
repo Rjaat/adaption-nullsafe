@@ -84,6 +84,18 @@ class TestScorer(unittest.TestCase):
         r = score_records([{"gold": gold, "pred": pred, "source": "governed by Delaware law"}], SCHEMA)
         self.assertEqual(r["evidence_support_rate"], 0.0)
 
+    def test_value_match(self):
+        gold = gold_with(governing_law="the laws of the State of Delaware")
+        pred = gold_with(governing_law="State of Delaware")
+        r = score_records([{"gold": gold, "pred": pred, "source": "x"}], SCHEMA)
+        self.assertEqual(r["value_match_rate"], 1.0)
+
+    def test_value_mismatch(self):
+        gold = gold_with(governing_law="the laws of Delaware")
+        pred = gold_with(governing_law="the laws of New York")
+        r = score_records([{"gold": gold, "pred": pred, "source": "x"}], SCHEMA)
+        self.assertEqual(r["value_match_rate"], 0.0)
+
     def test_invalid_output(self):
         r = score_records([{"gold": blank_gold(), "pred": "not json", "source": ""}], SCHEMA)
         self.assertEqual(r["schema_valid_rate"], 0.0)

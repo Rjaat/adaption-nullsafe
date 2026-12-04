@@ -71,6 +71,14 @@ def _presence(value) -> bool:
     return value is not None
 
 
+def span_matches(gold_text: str, pred_text: str) -> bool:
+    """Lenient equality: either span contains the other after normalisation."""
+    a, b = norm(gold_text), norm(pred_text)
+    if not a or not b:
+        return False
+    return a == b or a in b or b in a
+
+
 def _span(value) -> str:
     if isinstance(value, dict):
         return value.get("text") or ""
@@ -103,7 +111,7 @@ def score_records(records: list[dict], schema: dict) -> dict:
     """Score rows of ``{"gold": {...}, "pred": {...}|str, "source": str}``."""
     fields = list(schema["fields"])
     counts = {f: {"tp": 0, "fp": 0, "fn": 0, "gold_absent": 0, "abstained": 0,
-                  "filled": 0, "supported": 0} for f in fields}
+                  "filled": 0, "supported": 0, "both": 0, "match": 0} for f in fields}
 
     rows = 0
     schema_valid = 0
@@ -127,6 +135,9 @@ def score_records(records: list[dict], schema: dict) -> dict:
             c = counts[f]
             if g_has and p_has:
                 c["tp"] += 1
+                c["both"] += 1
+                if span_matches(_span(g), _span(p)):
+                    c["match"] += 1
             elif p_has:
                 c["fp"] += 1
             elif g_has:
@@ -150,6 +161,7 @@ def score_records(records: list[dict], schema: dict) -> dict:
             "abstention_recall": _div(c["abstained"], c["gold_absent"]),
             "hallucination_rate": _div(c["gold_absent"] - c["abstained"], c["gold_absent"]),
             "evidence_support_rate": _div(c["supported"], c["filled"]),
+            "value_match_rate": _div(c["match"], c["both"]),
         })
 
     tp = sum(c["tp"] for c in counts.values())
@@ -159,6 +171,8 @@ def score_records(records: list[dict], schema: dict) -> dict:
     abstained = sum(c["abstained"] for c in counts.values())
     filled = sum(c["filled"] for c in counts.values())
     supported = sum(c["supported"] for c in counts.values())
+    both = sum(c["both"] for c in counts.values())
+    match = sum(c["match"] for c in counts.values())
 
     return {
         "rows": rows,
@@ -167,6 +181,7 @@ def score_records(records: list[dict], schema: dict) -> dict:
         "abstention_recall": _div(abstained, gold_absent),
         "hallucination_rate": _div(gold_absent - abstained, gold_absent),
         "evidence_support_rate": _div(supported, filled),
+        "value_match_rate": _div(match, both),
         "fields": per_field,
         "detail": detail,
     }

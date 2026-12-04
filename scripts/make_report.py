@@ -19,6 +19,7 @@ METRICS = [
     ("abstention_recall", "abstention_recall", lambda r: r["abstention_recall"]),
     ("hallucination_rate", "hallucination_rate", lambda r: r["hallucination_rate"]),
     ("evidence_support_rate", "evidence_support", lambda r: r["evidence_support_rate"]),
+    ("value_match_rate", "value_match", lambda r: r.get("value_match_rate")),
 ]
 
 
