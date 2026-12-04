@@ -62,6 +62,8 @@ def main(argv=None) -> int:
     ap.add_argument("--think", action="store_true",
                     help="keep the model's reasoning mode (default: disabled via chat template)")
     ap.add_argument("--limit", type=int, default=0)
+    ap.add_argument("--fresh", action="store_true",
+                    help="ignore any existing predictions file and start over")
     args = ap.parse_args(argv)
 
     schema = load_schema()
@@ -71,18 +73,37 @@ def main(argv=None) -> int:
 
     out_path = Path(args.out)
     out_path.parent.mkdir(parents=True, exist_ok=True)
-    preds = []
-    with open(out_path, "w", encoding="utf-8") as f:
-        for i, row in enumerate(rows, 1):
+
+    existing: dict[str, dict] = {}
+    if out_path.exists() and not args.fresh:
+        for line in open(out_path, encoding="utf-8"):
+            if line.strip():
+                rec = json.loads(line)
+                existing[rec["id"]] = rec
+
+    todo = [row for row in rows if row["id"] not in existing]
+    if existing:
+        print(f"resuming: {len(existing)} done, {len(todo)} to go", file=sys.stderr)
+
+    with open(out_path, "a" if existing else "w", encoding="utf-8") as f:
+        for i, row in enumerate(todo, 1):
             content = call(args.base_url, args.api_key, args.model,
                            [{"role": "user", "content": flattened_instruction(row["source"], schema)}],
                            args.timeout, args.max_tokens, no_think=not args.think)
-            preds.append({"id": row["id"], "output": content})
-            f.write(json.dumps(preds[-1], ensure_ascii=False) + "\n")
-            print(f"[{i}/{len(rows)}] {row['id']}", file=sys.stderr)
+            rec = {"id": row["id"], "output": content}
+            existing[row["id"]] = rec
+            f.write(json.dumps(rec, ensure_ascii=False) + "\n")
+            f.flush()
+            print(f"[{i}/{len(todo)}] {row['id']}", file=sys.stderr)
+
+    scored = [r for r in rows if r["id"] in existing]
+    if len(scored) < len(rows):
+        print(f"warning: {len(rows) - len(scored)} rows missing; report covers {len(scored)}",
+              file=sys.stderr)
 
     report = score_records(
-        [{"gold": r["gold"], "pred": p["output"], "source": r["source"]} for r, p in zip(rows, preds)],
+        [{"gold": r["gold"], "pred": existing[r["id"]]["output"], "source": r["source"]}
+         for r in scored],
         schema,
     )
     report_path = Path(args.report) if args.report else out_path.with_suffix(".report.json")

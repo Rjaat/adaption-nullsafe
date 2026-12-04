@@ -39,8 +39,10 @@
 
 ## Blockers
 
-- **Baseline endpoint.** No GPU on this workstation; Adaption's hosted inference does not serve
-  the 4B base model. Need either a vLLM URL from the A100 or a Modal deployment.
+- **Baseline endpoint.** A100 `10.10.5.114:8000` went down after 25/53 rows. Modal
+  `serve_base` is the fallback; reruns resume from `data/preds_base.jsonl`.
+- **Tuned endpoint.** Not served yet. `models/nullsafe-adapter` is ready for vLLM
+  `--enable-lora` or Modal `serve_tuned`.
 - **Credit balance.** No balance endpoint in the API; check the Adaption dashboard manually.
 - **Entrant identity.** HackCulture rules: individual submission. Confirm the submitting name
   and the email that should own the prize before the final submit.
@@ -56,6 +58,10 @@
 | 2026-12-04 | Launch run `31d150c1` | running, 0/1 iterations |
 | 2026-12-04 | Run `31d150c1` finished | **succeeded**, win 0.6182, 34 steps, loss 0.112 → 0.038 |
 | 2026-12-04 | Download checkpoint | 82.4 MB LoRA adapter, extracted to `models/31d150c1-…/` |
+| 2026-12-04 | Base eval on A100 | partial: 25/53 contracts, endpoint dropped (connection refused) |
+| 2026-12-04 | Eval resume support | added; reruns continue from saved ids instead of restarting |
+| 2026-12-04 | vLLM adapter copy | `models/nullsafe-adapter` (base name rewritten to `Qwen/Qwen3.5-4B`) |
+| 2026-12-04 | Modal deploy | `serve_base` + `serve_tuned` building |
 
 ## Decisions
 

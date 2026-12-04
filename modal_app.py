@@ -56,6 +56,7 @@ def _launch(extra: list[str]) -> None:
         "--port", "8000",
         "--max-model-len", MAX_MODEL_LEN,
         "--gpu-memory-utilization", "0.92",
+        "--trust-remote-code",
         *extra,
     ]
     print("launching:", " ".join(cmd), flush=True)
