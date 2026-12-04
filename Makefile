@@ -1,7 +1,7 @@
 PY ?= python3
 export PYTHONPATH := src
 
-.PHONY: test dataset baseline clean
+.PHONY: test dataset baseline adaption clean
 
 test:
 	$(PY) -m unittest discover -s tests -v
@@ -15,6 +15,9 @@ dataset:
 baseline:
 	@test -n "$(EVAL)" || (echo "usage: EVAL=data/test.jsonl make baseline" && exit 1)
 	$(PY) scripts/baseline.py --eval "$(EVAL)" --out data/preds_base.jsonl
+
+adaption:
+	$(PY) scripts/prepare_adaption.py
 
 clean:
 	rm -rf __pycache__ src/**/__pycache__ tests/**/__pycache__ .pytest_cache

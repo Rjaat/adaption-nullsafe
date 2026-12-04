@@ -33,3 +33,8 @@ def messages(contract_text: str, schema: dict) -> list[dict]:
         {"role": "system", "content": SYSTEM_PROMPT},
         {"role": "user", "content": user_prompt(contract_text, schema)},
     ]
+
+
+def flattened_instruction(contract_text: str, schema: dict) -> str:
+    """System + user prompt as one string, for instruction/response SFT files."""
+    return SYSTEM_PROMPT + "\n\n" + user_prompt(contract_text, schema)

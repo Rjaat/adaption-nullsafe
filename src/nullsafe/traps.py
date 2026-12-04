@@ -11,7 +11,7 @@ Two traps are implemented:
 """
 from __future__ import annotations
 
-from .scorer import is_supported
+from .scorer import norm
 
 
 TEASER_HEADER = (
@@ -52,7 +52,7 @@ def negation_trap(row: dict, field: str) -> dict:
     }
 
 
-def collect_distractors(rows: list[dict], min_chars: int = 40) -> dict[str, list[str]]:
+def collect_distractors(rows: list[dict], min_chars: int = 40, max_chars: int = 600) -> dict[str, list[str]]:
     """Gather real clause spans per field to use as cross-document distractors."""
     out: dict[str, list[str]] = {}
     for row in rows:
@@ -61,25 +61,37 @@ def collect_distractors(rows: list[dict], min_chars: int = 40) -> dict[str, list
                 continue
             text = value.get("text", "").strip()
             if len(text) >= min_chars:
-                out.setdefault(field, []).append(text)
+                out.setdefault(field, []).append(text[:max_chars])
     return out
 
 
 def build_traps(rows: list[dict], distractors: dict[str, list[str]], per_row: int = 2) -> list[dict]:
-    """Create up to ``per_row`` teaser traps per row, never reusing the row's own text."""
+    """Create up to ``per_row`` teaser traps per row, never reusing the row's own text.
+
+    Normalisation is done once per source and per distractor; the naive version
+    re-normalised a 50k-char contract for every candidate and was unusably slow.
+    """
+    norm_options = {
+        field: [(text, norm(text)) for text in texts]
+        for field, texts in distractors.items()
+    }
+
     traps: list[dict] = []
-    for row in rows:
-        absent = [f for f, v in row["gold"].items() if v is None]
+    for index, row in enumerate(rows):
+        source_norm = norm(row["source"])
+        absent = [field for field, value in row["gold"].items() if value is None]
+        if not absent:
+            continue
         made = 0
-        for field in absent:
-            options = [
-                d for d in distractors.get(field, [])
-                if not is_supported(d, row["source"])
-            ]
-            if not options:
-                continue
-            traps.append(teaser_trap(row, field, options[row["id"].__hash__() % len(options)]))
-            made += 1
+        for offset in range(len(absent)):
             if made >= per_row:
                 break
+            field = absent[(index + offset) % len(absent)]
+            options = norm_options.get(field, [])
+            for position in range(len(options)):
+                text, text_norm = options[(index + position) % len(options)]
+                if text_norm and text_norm not in source_norm:
+                    traps.append(teaser_trap(row, field, text))
+                    made += 1
+                    break
     return traps
