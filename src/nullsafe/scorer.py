@@ -74,6 +74,9 @@ def _presence(value) -> bool:
 def _span(value) -> str:
     if isinstance(value, dict):
         return value.get("text") or ""
+    if isinstance(value, str):
+        # Schema-invalid but still a quote; keep evidence scoring honest.
+        return value
     return ""
 
 

@@ -29,7 +29,7 @@ import subprocess
 import modal
 
 BASE_MODEL = os.environ.get("BASE_MODEL", "Qwen/Qwen3.5-4B")
-ADAPTER_DIR = os.environ.get("ADAPTER_DIR", "models/31d150c1-f60e-48b9-a0ea-a4626c609c38")
+ADAPTER_DIR = os.environ.get("ADAPTER_DIR", "models/nullsafe-adapter")
 MAX_MODEL_LEN = os.environ.get("MAX_MODEL_LEN", "131072")
 GPU = os.environ.get("MODAL_GPU", "A100-80GB")
 

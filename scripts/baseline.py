@@ -22,12 +22,14 @@ from nullsafe.scorer import score_records  # noqa: E402
 from nullsafe.schema import load_schema  # noqa: E402
 
 
-def call(base_url: str, api_key: str, model: str, msgs: list[dict], timeout: int, retries: int = 3) -> str:
+def call(base_url: str, api_key: str, model: str, msgs: list[dict], timeout: int,
+         max_tokens: int = 2048, no_think: bool = True, retries: int = 3) -> str:
     body = json.dumps({
         "model": model,
         "messages": msgs,
         "temperature": 0,
-        "max_tokens": 1024,
+        "max_tokens": max_tokens,
+        **({"chat_template_kwargs": {"enable_thinking": False}} if no_think else {}),
     }).encode()
     req = urllib.request.Request(
         base_url.rstrip("/") + "/chat/completions",
@@ -55,7 +57,10 @@ def main(argv=None) -> int:
     ap.add_argument("--base-url", default=os.getenv("BASELINE_BASE_URL", "http://localhost:8000/v1"))
     ap.add_argument("--model", default=os.getenv("BASELINE_MODEL", "Qwen/Qwen3.5-4B"))
     ap.add_argument("--api-key", default=os.getenv("BASELINE_API_KEY", "none"))
-    ap.add_argument("--timeout", type=int, default=180)
+    ap.add_argument("--timeout", type=int, default=600)
+    ap.add_argument("--max-tokens", type=int, default=2048)
+    ap.add_argument("--think", action="store_true",
+                    help="keep the model's reasoning mode (default: disabled via chat template)")
     ap.add_argument("--limit", type=int, default=0)
     args = ap.parse_args(argv)
 
@@ -71,7 +76,7 @@ def main(argv=None) -> int:
         for i, row in enumerate(rows, 1):
             content = call(args.base_url, args.api_key, args.model,
                            [{"role": "user", "content": flattened_instruction(row["source"], schema)}],
-                           args.timeout)
+                           args.timeout, args.max_tokens, no_think=not args.think)
             preds.append({"id": row["id"], "output": content})
             f.write(json.dumps(preds[-1], ensure_ascii=False) + "\n")
             print(f"[{i}/{len(rows)}] {row['id']}", file=sys.stderr)
