@@ -44,7 +44,7 @@
 8. [x] Upload the merged weights to Kaggle as a Model.
 9. [x] Add both links to `docs/MODEL-CARD.md`, `docs/SUBMISSION.md`, `STATE.md`.
 10. [x] Fill `docs/MODEL-CARD.md` and `docs/SUBMISSION.md` with real numbers.
-11. [ ] Decide whether to make the GitHub repo public for judges.
+11. [x] GitHub repo is public (audited: no secrets, no `.env`, largest object 31 KB).
 12. [ ] Submit on HackCulture when the window opens (10–17 Dec).
 
 ## Blockers
@@ -80,6 +80,8 @@
 | 2026-12-04 | Modal app | stopped after eval (cost control) |
 | 2026-12-07 | Merge + HF push | LoRA merged into `Qwen/Qwen3.5-4B`, 9.1 GB pushed to `RJaat/nullsafe-qwen3.5-4b` |
 | 2026-12-07 | HF dataset | `RJaat/nullsafe-contracts`, 1,003 rows, CC BY 4.0 |
+| 2026-12-07 | Kaggle model | `meraaz/nullsafe-qwen3-5-4b`, PyTorch version created |
+| 2026-12-07 | Repo public | audited, fresh-clone tests pass (20/20) |
 
 ## Decisions
 

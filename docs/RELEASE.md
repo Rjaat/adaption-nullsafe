@@ -59,13 +59,13 @@ kaggle datasets create -p data/adaption --dir-mode zip
 
 ## 6. Release checklist
 
-- [ ] Model card filled with base vs tuned numbers
-- [ ] `results/REPORT.md` committed (numbers, not just code)
-- [ ] HF model public, loads without auth
-- [ ] Kaggle model/dataset public and linked
-- [ ] Dataset card includes CUAD attribution (CC BY 4.0)
-- [ ] No `.env`, no tokens, no client data in any public repo
-- [ ] One-command eval works from a fresh clone
+- [x] Model card filled with base vs tuned numbers
+- [x] `results/REPORT.md` committed (numbers, not just code)
+- [x] HF model public, loads without auth
+- [x] Kaggle model/dataset public and linked
+- [x] Dataset card includes CUAD attribution (CC BY 4.0)
+- [x] No `.env`, no tokens, no client data in any public repo
+- [x] One-command eval works from a fresh clone
 - [ ] HackCulture submission submitted before 17 Dec, 11:59 PM
 
 ## 7. Do not
