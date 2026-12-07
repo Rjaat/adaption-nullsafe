@@ -27,7 +27,7 @@
 | HF dataset | https://huggingface.co/datasets/RJaat/nullsafe-contracts (public, 1,003 rows) |
 | Kaggle model | https://www.kaggle.com/models/meraaz/nullsafe-qwen3-5-4b |
 | Entrant | **Rajesh Kumar Jat** · `rajgadhwal99@gmail.com` |
-| Eval endpoint | `http://10.10.5.114:8000/v1` (base `Qwen/Qwen3.5-4B`, `max_model_len=65536`) |
+| Eval endpoint | A100 vLLM (LAN, retired) + Modal endpoints below |
 | Modal `serve_base` | `https://rajgadhwal99--nullsafe-vllm-serve-base.us-east.modal.run/v1` |
 | Modal `serve_tuned` | `https://rajgadhwal99--nullsafe-vllm-serve-tuned.us-east.modal.run/v1` (model id `nullsafe`) |
 | HackCulture entry | ⬜ not submitted (window 10–17 Dec) |
@@ -87,7 +87,7 @@
 
 | Date | Decision | Why |
 |---|---|---|
-| 2026-12-04 | Contract clauses (CUAD), not web listings | Distinct from the Halo entry; absence is natural; public gold labels |
+| 2026-12-04 | Contract clauses (CUAD), not web listings | Distinct from earlier web-extraction work; absence is natural; public gold labels |
 | 2026-12-04 | `null` = absent from the document, evidence is a verbatim span | Simple to validate and hard to fake |
 | 2026-12-04 | Include trap variants in training | Reaches 1,000 rows with purposeful data instead of duplicates |
 | 2026-12-04 | 1 iteration first | Measure credit burn before a larger run |

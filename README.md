@@ -1,28 +1,37 @@
 # NullSafe
 
-> A contract reviewer that says **"not stated"** instead of guessing.
+Contract clause extraction that returns `null` when a clause is absent, instead of
+guessing.
 
-Submission for the **Adaptive Intelligence Challenge** (Adaption × HackCulture, 2026).
+Most extraction models are trained to always answer. Ask one for a clause that isn't in
+the document and it will often invent something plausible. On a contract that is the
+wrong failure: a made-up liability cap is worse than "not stated".
 
-A 4B model extracts 12 high-value clauses from a contract and returns `null` when a
-clause is absent. We measure **hallucination rate** and **abstention recall**, not just
-F1, because in contract review a fabricated clause is worse than a missing one.
+NullSafe is a 4B model that pulls 12 clauses out of a contract into a fixed JSON object.
+Every value is either `null` (the clause is not in the document) or a verbatim span from
+the contract. It was fine-tuned on 1,003 rows; about 60% of them are adversarial variants
+built to punish keyword matching.
 
-**Start here → [`STATE.md`](STATE.md)** (live phase, IDs, next action).
-**New machine → [`SETUP.md`](SETUP.md)**.
+## Results
 
----
+53 held-out contracts, same harness for both columns:
 
-## Status
+| Metric | Base Qwen3.5-4B | NullSafe |
+|---|---|---|
+| schema_valid | 0.377 | **1.000** |
+| presence_f1 | 0.552 | **0.939** |
+| value_match | 0.806 | 0.765 |
+| abstention_recall | 0.830 | **0.895** |
+| hallucination_rate | 0.170 | **0.105** |
+| evidence_support | 0.757 | **0.984** |
 
-| | |
-|---|---|
-| Phase | released on HF + Kaggle |
-| HF model | https://huggingface.co/RJaat/nullsafe-qwen3.5-4b |
-| HF dataset | https://huggingface.co/datasets/RJaat/nullsafe-contracts |
-| Kaggle model | https://www.kaggle.com/models/meraaz/nullsafe-qwen3-5-4b |
-| Result | schema 0.377 → **1.000**, F1 0.552 → **0.939**, hallucination 0.170 → **0.105** |
-| Submission window | 10–17 Dec 2026 |
+The one number that goes down is value match. The base model fills fewer fields, so it
+only answers the easy ones. The tuned model answers 94% of present clauses and is still
+98% verbatim-supported.
+
+Trap variants (68 rows both runs completed): schema 0.368 → **0.985**, hallucination
+0.194 → **0.108**. On all 100 traps the tuned model is 0.980 schema-valid with 0.100
+hallucination.
 
 ## Try it
 
@@ -33,52 +42,52 @@ python scripts/infer.py \
   --contract examples/sample_contract.txt
 ```
 
-`examples/sample_contract.txt` contains two deliberate traps: a sentence that says
-there is **no** non-compete, and no liability cap. Both must come back `null`.
-See [`docs/DEMO.md`](docs/DEMO.md) for the 60-second walkthrough.
+The sample NDA never mentions a non-compete and never states a liability cap, so both
+fields should come back `null`. `examples/sample_negation.txt` tries the harder version,
+where the contract explicitly excludes a non-compete in different words. That one is
+still a weak spot; `docs/DEMO.md` shows both results.
 
-## Resume on any machine
+## How it was built
+
+**Data.** 510 contracts from [CUAD v1](https://github.com/TheAtticusProject/cuad), mapped
+to 12 fields and split by contract title so no contract appears in two splits. The split
+is 403 train / 52 val / 55 test.
+
+**Traps.** Real contracts don't teach a model to ignore near-misses, so I added 600
+variants. Teaser rows append a summary of an unrelated deal; negation rows state that a
+clause is absent ("this Agreement contains no non-compete"). Gold labels stay the same,
+which makes the model learn that a nearby mention is not this contract's clause.
+
+**Training.** Adaption's Adaptive Data for column mapping and the "never fabricate; null
+for absent; evidence must be verbatim" policy, then AutoScientist SFT on
+`Qwen/Qwen3.5-4B`: LoRA r=16, one epoch, lr 5e-5.
+
+**Evaluation.** `scripts/baseline.py` scores any OpenAI-compatible endpoint on the same
+files. Presence F1 on its own is easy to game, so the report also tracks abstention
+recall, hallucination rate, verbatim support, and a lenient span match.
+
+## Reproducing
 
 ```bash
-git clone <repo-url> adaption-nullsafe && cd adaption-nullsafe
 cp .env.example .env        # add ADAPTION_API_KEY
 make bootstrap              # venv + deps + tests
 make dataset                # CUAD -> splits -> 1,003-row SFT export
-make status                 # prints STATE.md
+make test
 ```
 
-Then do the first unchecked item in `STATE.md`.
+The exact run and dataset IDs from the submitted model are in `STATE.md`. `SETUP.md`
+covers a fresh machine, including the Adaption upload/train commands.
 
-## Pipeline
+## Links
 
-```text
-CUAD v1 (510 contracts)
-   │  build_dataset.py        map 41 categories -> 12 fields, split by contract
-   ▼
-403 train / 52 val / 55 test  (+ 104 trap rows in test)
-   │  prepare_adaption.py     add 401 teaser + 199 negation traps
-   ▼
-1,003 instruction/response rows
-   │  upload_dataset.py       raw dataset on Adaption
-   ▼
-AutoScientist SFT (Qwen3.5-4B, LoRA r16)
-   │  download_checkpoint.py
-   ▼
-merged weights -> Hugging Face + Kaggle
-   │  baseline.py             same harness for base and tuned
-   ▼
-results/REPORT.md
-```
+- Model: https://huggingface.co/RJaat/nullsafe-qwen3.5-4b
+- Dataset: https://huggingface.co/datasets/RJaat/nullsafe-contracts
+- Kaggle: https://www.kaggle.com/models/meraaz/nullsafe-qwen3-5-4b
+- Evaluation report: [`results/REPORT.md`](results/REPORT.md)
 
-## Repository map
+## Repo layout
 
 ```text
-README.md                     you are here
-STATE.md                      live state — read after cloning
-SETUP.md                      new-machine setup + troubleshooting
-PLAN.md                       scope, metrics, timeline, risks
-ATTRIBUTION.md                CUAD licence + citations
-
 schema/contract_clauses.json  12 fields + CUAD category map
 src/nullsafe/
   schema.py                   output validation
@@ -86,70 +95,20 @@ src/nullsafe/
   scorer.py                   presence F1, abstention, hallucination, evidence
   traps.py                    teaser + negation generators
   build_dataset.py            CUAD -> rows, leak-free splits
-scripts/
-  bootstrap.sh                idempotent env setup
-  download_cuad.sh            fetch + extract CUAD
-  prepare_adaption.py         build the SFT export
-  upload_dataset.py           raw upload to Adaption
-  train_adaption.py           launch + poll AutoScientist
-  download_checkpoint.py      fetch the best checkpoint
-  baseline.py                 score any OpenAI-compatible endpoint
-  make_report.py              results/REPORT.md from scorer output
-  merge_lora.py               merge adapter -> full weights (GPU)
-  infer.py                    run one contract (local or endpoint)
-modal_app.py                  serve base/tuned Qwen3.5-4B on Modal
-modal_merge.py                merge + push to Hugging Face on Modal
+scripts/                      data build, upload, train, eval, merge, infer
 examples/sample_contract.txt  demo contract with two traps
-tests/test_nullsafe.py        20 unit tests
-
-docs/
-  DATA-DESIGN.md              labels, splits, traps, limitations
-  RUNBOOK-ADAPTION.md         exact API steps + gotchas
-  EVAL.md                     how to serve a model and score it
-  MODEL-CARD.md               release template
-  SUBMISSION.md               HackCulture form draft
-  DEMO.md                     60-second demo script
-  SOCIAL.md                   X / LinkedIn launch posts
-results/                      reports and predictions (gitignored except README)
-data/                         generated data (gitignored)
+docs/                         data design, runbooks, model/submission drafts
+tests/                        20 unit tests
 ```
 
-## Commands
+## Limitations
 
-| Command | Does |
-|---|---|
-| `make bootstrap` | venv, deps, `.env` check, tests |
-| `make status` | prints `STATE.md` |
-| `make test` | 20 unit tests |
-| `make dataset` | CUAD + splits + SFT export |
-| `make upload FILE=... NAME=...` | raw dataset to Adaption |
-| `make train DATASET_ID=... [ITERS=1]` | AutoScientist run |
-| `make checkpoint RUN_ID=...` | download + extract best checkpoint |
-| `make baseline EVAL=data/test.jsonl` | score a model endpoint |
-
-## Evaluation
-
-Base and tuned are scored with the **same** file and harness:
-
-```bash
-export BASELINE_BASE_URL=http://<gpu-host>:8000/v1
-export BASELINE_MODEL=Qwen/Qwen3.5-4B
-python scripts/baseline.py --eval data/test.jsonl --out data/preds_base.jsonl
-python scripts/baseline.py --eval data/test_traps.jsonl --out data/preds_base_traps.jsonl
-```
-
-See `docs/EVAL.md`. No GPU on the dev workstation; a reachable vLLM URL is enough
-(never share SSH credentials).
-
-## Rules that shape this repo
-
-- HackCulture entry is **individual**; one person registers and submits.
-- Work must be **original and created for this challenge** — this repo does not reuse the
-  Halo submission or its history.
-- The final model must be **open weights on both Hugging Face and Kaggle**, with a model
-  card and reproducible results.
-- No secrets in git. `.env` is ignored; see `.env.example`.
+- CUAD is US commercial contracts. Other jurisdictions are untested.
+- The task assumes the whole document fits in context. Chunking changes what `null`
+  means.
+- The annotations come from CUAD, not from a lawyer reviewing this schema.
+- Long contracts are expensive to serve, and the model is not legal advice.
 
 ## Attribution
 
-Data derived from CUAD v1 (CC BY 4.0). See [`ATTRIBUTION.md`](ATTRIBUTION.md).
+Data derived from CUAD v1 (CC BY 4.0). Details in `ATTRIBUTION.md`.

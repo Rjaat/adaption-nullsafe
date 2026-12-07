@@ -71,6 +71,6 @@ kaggle datasets create -p data/adaption --dir-mode zip
 ## 7. Do not
 
 - Do not publish the LoRA adapter alone and call it "open weights" if the base is gated.
-- Do not publish the Halo submission, its history, or any WhiteCircle credentials.
+- Do not publish credentials, client data, or another project's private history.
 - Do not include contract text that CUAD's licence does not permit to redistribute.
   (CUAD is CC BY 4.0 — attribution required, redistribution allowed.)

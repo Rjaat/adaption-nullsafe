@@ -15,8 +15,8 @@ python scripts/baseline.py --eval data/test_traps.jsonl --out data/preds_base_tr
 
 ## Getting the base model endpoint
 
-Adaption's hosted inference does **not** serve Qwen3.5-4B (only large models),
-and this workstation has no GPU. Two options:
+Adaption's hosted inference does **not** serve Qwen3.5-4B (only large models), so you
+need your own endpoint. Two options:
 
 ### A. vLLM on your A100 / A6000
 
@@ -29,13 +29,13 @@ vllm serve Qwen/Qwen3.5-4B \
   --port 8000
 ```
 
-Then run the scorer from this machine against `http://<gpu-host>:8000/v1`.
+Then run the scorer from any machine that can reach `http://<gpu-host>:8000/v1`.
 If the host is not on your LAN, expose it over a tunnel and use that URL.
 
 ### B. Modal (no local GPU needed)
 
 `modal_app.py` deploys two endpoints: `serve_base` and `serve_tuned` (the latter mounts
-the downloaded LoRA adapter from `models/<run-id>/`).
+the adapter from `models/nullsafe-adapter/`).
 
 ```bash
 pip install -r requirements-optional.txt
@@ -54,7 +54,7 @@ python scripts/baseline.py --eval data/test.jsonl --out data/preds_base.jsonl
 Tuned eval: same command with `BASELINE_MODEL=nullsafe` and the `serve_tuned` URL.
 
 - GPU defaults to `A100-80GB`; override with `MODAL_GPU=...`.
-- Endpoints scale to zero 20 minutes after the last request.
+- Endpoints scale to zero 5 minutes after the last request.
 - `HF_TOKEN` is passed through if present (Qwen is public today).
 
 ### Adapter base mismatch
@@ -68,7 +68,5 @@ the adapter, merge on a GPU first with `scripts/merge_lora.py` and serve the mer
 
 - Test rows are long (up to ~85k tokens). `--max-model-len` must exceed the
   longest row or vLLM will reject it.
-- Do **not** share SSH keys or GPU passwords with the agent. A reachable
-  endpoint URL is enough, and only for the duration of the eval.
-- Score base and tuned with the **same** `--eval` file; that is the only
-  comparison the judges care about.
+- Score base and tuned with the **same** `--eval` file. That is the comparison that
+  matters.

@@ -77,3 +77,5 @@ fills the field; a null-safe model does not.
 - Gold spans are CUAD's annotations, not lawyer-reviewed for this schema.
 - `null` assumes the whole document is in context. Chunked inference would change the
   meaning and needs a different label policy.
+- Negation rows use a single template. A clause excluded in different words can still be
+  extracted; `examples/sample_negation.txt` is the concrete case.

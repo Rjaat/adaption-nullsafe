@@ -45,6 +45,11 @@ document) or `{"text": "<verbatim span>"}`.
 | teaser trap | 401 | ignore a summary of an unrelated deal appended to the document |
 | negation trap | 199 | treat "this Agreement contains no X" as `null` |
 
+About 60% of the rows are traps. That is deliberate: clean contracts teach extraction,
+but they do not teach a model to ignore a near-miss. The negation rows all use one
+template, so the model does not learn every way a clause can be excluded. Treat that as a
+known gap, not a solved problem.
+
 ## Fields
 
 `parties`, `agreement_date`, `effective_date`, `expiration_date`, `governing_law`,

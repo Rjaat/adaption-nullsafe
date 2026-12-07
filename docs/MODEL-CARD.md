@@ -17,6 +17,10 @@ pipeline_tag: image-text-to-text
 
 # NullSafe Qwen3.5-4B
 
+NullSafe is a 4B contract-review model. It pulls 12 clauses out of a contract into a
+fixed JSON object and returns `null` when a clause is not in the document. It was trained
+to abstain, not to always answer, and the evaluation is built around that.
+
 ## Model details
 
 - **Base model:** `Qwen/Qwen3.5-4B`
@@ -24,6 +28,7 @@ pipeline_tag: image-text-to-text
 - **Language:** English
 - **Task:** extract 12 contract clauses; output `null` when a clause is absent
 - **Input limit:** 131,072 tokens (vLLM serving limit used for evaluation)
+- **Text-only in this use:** the base architecture includes a vision tower; it is unused here
 - **Release:** https://huggingface.co/RJaat/nullsafe-qwen3.5-4b · https://www.kaggle.com/models/meraaz/nullsafe-qwen3-5-4b
 
 ## Intended use
@@ -68,9 +73,18 @@ Same harness for base and tuned (`scripts/baseline.py`), on 53 held-out contract
 | evidence_support | 0.757 | **0.984** | +0.227 |
 | trap hallucination_rate | 0.194 | **0.108** | −0.086 |
 
+`value_match` drops because the base model fills fewer fields and only the easier ones.
+The tuned model answers 94% of present clauses and remains 98% verbatim-supported.
+
+Trap numbers use the 68 rows both runs completed (the base run stopped at 68 of 100). On
+all 100 traps the tuned model is 0.980 schema-valid with 0.100 hallucination.
+
 ## Limitations
 
 - US-style commercial contracts; other jurisdictions untested.
+- Negation is phrasing-sensitive. The trap set uses one "this Agreement contains no X"
+  template; a clause excluded in different words can still be extracted, and the same
+  wording has produced both answers across runs.
 - Whole-document context required; chunked input changes what `null` means.
 - CUAD annotations are not a substitute for lawyer review.
 - Long documents are expensive to serve.

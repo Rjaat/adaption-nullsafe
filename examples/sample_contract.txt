@@ -15,11 +15,8 @@ Date.
 3. Governing Law. This Agreement is governed by the laws of the State of
 Delaware, without regard to its conflict-of-laws rules.
 
-4. Competition. Nothing in this Agreement restricts either party from competing
-with the other, and no non-compete obligation is created.
-
-5. Assignment. Neither party may assign this Agreement without the prior written
+4. Assignment. Neither party may assign this Agreement without the prior written
 consent of the other party, except to a successor in a merger.
 
-6. Entire Agreement. This Agreement is the entire agreement of the parties on
+5. Entire Agreement. This Agreement is the entire agreement of the parties on
 its subject matter.

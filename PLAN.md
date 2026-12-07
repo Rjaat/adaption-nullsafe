@@ -77,8 +77,8 @@ Baseline the base model **before** training, on the exact same harness.
   length cap and frame the task per-section.
 - **Abstention gaming.** A model that outputs all-null scores perfect `hallucination_rate`
   but useless `presence_f1`. Always report both; add an F1 floor to any "win" claim.
-- **Originality.** Must be new work for this hackathon. Do **not** reuse the Halo repo or its
-  history. This repo starts with a clean history and no secrets.
+- **Originality.** Must be new work for this hackathon. Start from a clean history; do
+  not reuse code or data from another project. This repo starts with a clean history and no secrets.
 - **Individual rule.** One person registers and submits. Team help is fine; the entry is one
   person's.
 
