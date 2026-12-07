@@ -67,7 +67,7 @@ def main(argv=None) -> int:
         "licenseName": "Apache 2.0",
         "fineTunable": True,
         "trainingData": ["https://huggingface.co/datasets/RJaat/nullsafe-contracts"],
-        "modelInstanceType": "Unspecified",
+        "modelInstanceType": "MODEL_INSTANCE_TYPE_EXTERNAL_VARIANT",
         "baseModelInstance": "",
         "externalBaseModelUrl": "https://huggingface.co/Qwen/Qwen3.5-4B",
     }
