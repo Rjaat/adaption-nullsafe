@@ -1,4 +1,21 @@
-# Model card — NullSafe (draft)
+---
+base_model: Qwen/Qwen3.5-4B
+library_name: transformers
+license: apache-2.0
+language:
+- en
+tags:
+- contract-analysis
+- structured-extraction
+- lora
+- qwen
+- legal
+datasets:
+- RJaat/nullsafe-contracts
+pipeline_tag: image-text-to-text
+---
+
+# NullSafe Qwen3.5-4B
 
 > Fill the bracketed fields after the first successful run. This file is the source for
 > the Hugging Face and Kaggle model cards.
