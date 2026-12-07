@@ -17,9 +17,6 @@ pipeline_tag: image-text-to-text
 
 # NullSafe Qwen3.5-4B
 
-> Fill the bracketed fields after the first successful run. This file is the source for
-> the Hugging Face and Kaggle model cards.
-
 ## Model details
 
 - **Base model:** `Qwen/Qwen3.5-4B`
@@ -58,8 +55,8 @@ outside the training distribution without human review.
 
 ## Evaluation
 
-Same harness for base and tuned (`scripts/baseline.py`), on 55 held-out contracts plus
-104 trap variants.
+Same harness for base and tuned (`scripts/baseline.py`), on 53 held-out contracts plus
+100 trap variants.
 
 | Metric | Base | Tuned | Δ |
 |---|---|---|---|
