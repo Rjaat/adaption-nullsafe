@@ -17,9 +17,10 @@ F1, because in contract review a fabricated clause is worse than a missing one.
 
 | | |
 |---|---|
-| Phase | released on HF; Kaggle next |
+| Phase | released on HF + Kaggle |
 | HF model | https://huggingface.co/RJaat/nullsafe-qwen3.5-4b |
 | HF dataset | https://huggingface.co/datasets/RJaat/nullsafe-contracts |
+| Kaggle model | https://www.kaggle.com/models/meraaz/nullsafe-qwen3-5-4b/PyTorch/pytorch |
 | Result | schema 0.377 → **1.000**, F1 0.552 → **0.939**, hallucination 0.170 → **0.105** |
 | Submission window | 10–17 Dec 2026 |
 

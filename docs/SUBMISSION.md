@@ -41,7 +41,7 @@ distinguishes "absent" from "present", and a way to measure that.
 ## Links
 
 - Hugging Face model: https://huggingface.co/RJaat/nullsafe-qwen3.5-4b
-- Kaggle model: [pending]
+- Kaggle model: https://www.kaggle.com/models/meraaz/nullsafe-qwen3-5-4b/PyTorch/pytorch
 - Dataset: https://huggingface.co/datasets/RJaat/nullsafe-contracts
 - Code: https://github.com/Rjaat/adaption-nullsafe
 - Writeup: https://huggingface.co/RJaat/nullsafe-qwen3.5-4b

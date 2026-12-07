@@ -25,7 +25,7 @@
 | GitHub repo | https://github.com/Rjaat/adaption-nullsafe (private) |
 | HF model | https://huggingface.co/RJaat/nullsafe-qwen3.5-4b (public, 9.1 GB merged) |
 | HF dataset | https://huggingface.co/datasets/RJaat/nullsafe-contracts (public, 1,003 rows) |
-| Kaggle model | ⬜ pending upload (`rajgadhwal99/nullsafe-qwen3-5-4b`) |
+| Kaggle model | https://www.kaggle.com/models/meraaz/nullsafe-qwen3-5-4b/PyTorch/pytorch |
 | Entrant | **Rajesh Kumar Jat** · `rajgadhwal99@gmail.com` |
 | Eval endpoint | `http://10.10.5.114:8000/v1` (base `Qwen/Qwen3.5-4B`, `max_model_len=65536`) |
 | Modal `serve_base` | `https://rajgadhwal99--nullsafe-vllm-serve-base.us-east.modal.run/v1` |
@@ -41,7 +41,7 @@
 5. [x] Tuned eval: 53/53 contracts + 100/100 traps. Base traps 68/100 (same 68 compared).
 6. [x] Results written to `results/REPORT.md`.
 7. [x] Merge LoRA → full weights, push to Hugging Face.
-8. [ ] Upload the merged weights to Kaggle as a Model (`rajgadhwal99/nullsafe-qwen3-5-4b`).
+8. [x] Upload the merged weights to Kaggle as a Model.
 9. [ ] Add both links to `docs/MODEL-CARD.md`, `docs/SUBMISSION.md`, `STATE.md`.
 10. [ ] Fill `docs/MODEL-CARD.md` and `docs/SUBMISSION.md`.
 11. [ ] Submit on HackCulture before **17 Dec 2026, 11:59 PM**.
