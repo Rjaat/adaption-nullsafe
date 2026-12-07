@@ -4,9 +4,9 @@
 > this file and commit. Keep it short and current. This is the only file you need to read
 > after cloning on a new machine.
 
-**Last updated:** 2026-12-04 (session 3 — evaluation complete)
-**Current phase:** Phase 4 — merge + release
-**Overall status:** 🟢 Tuned model wins on schema-validity, F1 and abstention. Next: merge → HF + Kaggle → submit.
+**Last updated:** 2026-12-07 (release complete)
+**Current phase:** Phase 5 — submission
+**Overall status:** 🟢 Model + dataset live on Hugging Face and Kaggle. Waiting for the HackCulture submission window (10 Dec).
 
 ## Key IDs
 
@@ -42,9 +42,10 @@
 6. [x] Results written to `results/REPORT.md`.
 7. [x] Merge LoRA → full weights, push to Hugging Face.
 8. [x] Upload the merged weights to Kaggle as a Model.
-9. [ ] Add both links to `docs/MODEL-CARD.md`, `docs/SUBMISSION.md`, `STATE.md`.
-10. [ ] Fill `docs/MODEL-CARD.md` and `docs/SUBMISSION.md`.
-11. [ ] Submit on HackCulture before **17 Dec 2026, 11:59 PM**.
+9. [x] Add both links to `docs/MODEL-CARD.md`, `docs/SUBMISSION.md`, `STATE.md`.
+10. [x] Fill `docs/MODEL-CARD.md` and `docs/SUBMISSION.md` with real numbers.
+11. [ ] Decide whether to make the GitHub repo public for judges.
+12. [ ] Submit on HackCulture when the window opens (10–17 Dec).
 
 ## Blockers
 
