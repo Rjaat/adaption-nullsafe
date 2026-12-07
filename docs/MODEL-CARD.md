@@ -24,7 +24,7 @@ pipeline_tag: image-text-to-text
 - **Language:** English
 - **Task:** extract 12 contract clauses; output `null` when a clause is absent
 - **Input limit:** 131,072 tokens (vLLM serving limit used for evaluation)
-- **Release:** https://huggingface.co/RJaat/nullsafe-qwen3.5-4b · https://www.kaggle.com/models/meraaz/nullsafe-qwen3-5-4b/PyTorch/pytorch
+- **Release:** https://huggingface.co/RJaat/nullsafe-qwen3.5-4b · https://www.kaggle.com/models/meraaz/nullsafe-qwen3-5-4b
 
 ## Intended use
 

@@ -25,7 +25,7 @@
 | GitHub repo | https://github.com/Rjaat/adaption-nullsafe (private) |
 | HF model | https://huggingface.co/RJaat/nullsafe-qwen3.5-4b (public, 9.1 GB merged) |
 | HF dataset | https://huggingface.co/datasets/RJaat/nullsafe-contracts (public, 1,003 rows) |
-| Kaggle model | https://www.kaggle.com/models/meraaz/nullsafe-qwen3-5-4b/PyTorch/pytorch |
+| Kaggle model | https://www.kaggle.com/models/meraaz/nullsafe-qwen3-5-4b |
 | Entrant | **Rajesh Kumar Jat** · `rajgadhwal99@gmail.com` |
 | Eval endpoint | `http://10.10.5.114:8000/v1` (base `Qwen/Qwen3.5-4B`, `max_model_len=65536`) |
 | Modal `serve_base` | `https://rajgadhwal99--nullsafe-vllm-serve-base.us-east.modal.run/v1` |

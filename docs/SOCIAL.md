@@ -48,7 +48,7 @@ The model finds more clauses and fabricates fewer of them.
 
 Model: https://huggingface.co/RJaat/nullsafe-qwen3.5-4b
 Dataset: https://huggingface.co/datasets/RJaat/nullsafe-contracts
-Kaggle: https://www.kaggle.com/models/meraaz/nullsafe-qwen3-5-4b/PyTorch/pytorch
+Kaggle: https://www.kaggle.com/models/meraaz/nullsafe-qwen3-5-4b
 Code: https://github.com/Rjaat/adaption-nullsafe
 
 Thanks to @Adaption and @HackCulture for the challenge and the credits.
