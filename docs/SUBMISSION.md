@@ -40,11 +40,11 @@ distinguishes "absent" from "present", and a way to measure that.
 
 ## Links
 
-- Hugging Face model: [ ]
-- Kaggle model: [ ]
-- Dataset: [ ]
-- Code: [ ]
-- Writeup: [ ]
+- Hugging Face model: https://huggingface.co/RJaat/nullsafe-qwen3.5-4b
+- Kaggle model: [pending]
+- Dataset: https://huggingface.co/datasets/RJaat/nullsafe-contracts
+- Code: https://github.com/Rjaat/adaption-nullsafe
+- Writeup: https://huggingface.co/RJaat/nullsafe-qwen3.5-4b
 
 ## Why it matters
 

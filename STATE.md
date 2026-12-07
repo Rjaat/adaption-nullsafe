@@ -23,6 +23,9 @@
 | CUAD source | `data/raw/cuad/data/CUADv1.json` (510 contracts) |
 | Local repo | `~/Documents/Projects/adaption-nullsafe` |
 | GitHub repo | https://github.com/Rjaat/adaption-nullsafe (private) |
+| HF model | https://huggingface.co/RJaat/nullsafe-qwen3.5-4b (public, 9.1 GB merged) |
+| HF dataset | https://huggingface.co/datasets/RJaat/nullsafe-contracts (public, 1,003 rows) |
+| Kaggle model | ⬜ pending upload (`rajgadhwal99/nullsafe-qwen3-5-4b`) |
 | Entrant | **Rajesh Kumar Jat** · `rajgadhwal99@gmail.com` |
 | Eval endpoint | `http://10.10.5.114:8000/v1` (base `Qwen/Qwen3.5-4B`, `max_model_len=65536`) |
 | Modal `serve_base` | `https://rajgadhwal99--nullsafe-vllm-serve-base.us-east.modal.run/v1` |
@@ -37,9 +40,11 @@
 4. [x] Baseline test split: 53/53 scored (`results/REPORT.md`).
 5. [x] Tuned eval: 53/53 contracts + 100/100 traps. Base traps 68/100 (same 68 compared).
 6. [x] Results written to `results/REPORT.md`.
-7. [ ] Merge LoRA → full weights, push to Hugging Face **and** Kaggle.
-8. [ ] Fill `docs/MODEL-CARD.md` and `docs/SUBMISSION.md`.
-9. [ ] Submit on HackCulture before **17 Dec 2026, 11:59 PM**.
+7. [x] Merge LoRA → full weights, push to Hugging Face.
+8. [ ] Upload the merged weights to Kaggle as a Model (`rajgadhwal99/nullsafe-qwen3-5-4b`).
+9. [ ] Add both links to `docs/MODEL-CARD.md`, `docs/SUBMISSION.md`, `STATE.md`.
+10. [ ] Fill `docs/MODEL-CARD.md` and `docs/SUBMISSION.md`.
+11. [ ] Submit on HackCulture before **17 Dec 2026, 11:59 PM**.
 
 ## Blockers
 
@@ -72,6 +77,8 @@
 | 2026-12-04 | Tuned test | **53/53**: schema **1.000** · F1 **0.939** · abstain 0.895 · halluc **0.105** · support 0.984 |
 | 2026-12-04 | Tuned traps | **100/100**: schema 0.980 · F1 0.930 · abstain 0.900 · halluc 0.100 · support 0.987 |
 | 2026-12-04 | Modal app | stopped after eval (cost control) |
+| 2026-12-07 | Merge + HF push | LoRA merged into `Qwen/Qwen3.5-4B`, 9.1 GB pushed to `RJaat/nullsafe-qwen3.5-4b` |
+| 2026-12-07 | HF dataset | `RJaat/nullsafe-contracts`, 1,003 rows, CC BY 4.0 |
 
 ## Decisions
 

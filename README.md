@@ -17,10 +17,10 @@ F1, because in contract review a fabricated clause is worse than a missing one.
 
 | | |
 |---|---|
-| Phase | first AutoScientist run |
-| Dataset | 1,003 SFT rows, uploaded (`bc6b9df4…`) |
-| Run | `31d150c1…` |
-| Base model | `Qwen/Qwen3.5-4B` |
+| Phase | released on HF; Kaggle next |
+| HF model | https://huggingface.co/RJaat/nullsafe-qwen3.5-4b |
+| HF dataset | https://huggingface.co/datasets/RJaat/nullsafe-contracts |
+| Result | schema 0.377 → **1.000**, F1 0.552 → **0.939**, hallucination 0.170 → **0.105** |
 | Submission window | 10–17 Dec 2026 |
 
 ## Resume on any machine
