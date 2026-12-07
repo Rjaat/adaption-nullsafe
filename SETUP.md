@@ -83,7 +83,7 @@ make baseline EVAL=data/test.jsonl
 ## 7. Verify a fresh clone
 
 ```bash
-make test          # 18 tests
+make test          # 20 tests
 make status        # prints STATE.md
 python -m nullsafe.build_dataset --help
 ```

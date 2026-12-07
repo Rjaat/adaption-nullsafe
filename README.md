@@ -24,6 +24,19 @@ F1, because in contract review a fabricated clause is worse than a missing one.
 | Result | schema 0.377 → **1.000**, F1 0.552 → **0.939**, hallucination 0.170 → **0.105** |
 | Submission window | 10–17 Dec 2026 |
 
+## Try it
+
+```bash
+python scripts/infer.py \
+  --base-url http://localhost:8000/v1 \
+  --model RJaat/nullsafe-qwen3.5-4b \
+  --contract examples/sample_contract.txt
+```
+
+`examples/sample_contract.txt` contains two deliberate traps: a sentence that says
+there is **no** non-compete, and no liability cap. Both must come back `null`.
+See [`docs/DEMO.md`](docs/DEMO.md) for the 60-second walkthrough.
+
 ## Resume on any machine
 
 ```bash
@@ -83,8 +96,11 @@ scripts/
   baseline.py                 score any OpenAI-compatible endpoint
   make_report.py              results/REPORT.md from scorer output
   merge_lora.py               merge adapter -> full weights (GPU)
+  infer.py                    run one contract (local or endpoint)
 modal_app.py                  serve base/tuned Qwen3.5-4B on Modal
-tests/test_nullsafe.py        18 unit tests
+modal_merge.py                merge + push to Hugging Face on Modal
+examples/sample_contract.txt  demo contract with two traps
+tests/test_nullsafe.py        20 unit tests
 
 docs/
   DATA-DESIGN.md              labels, splits, traps, limitations
@@ -92,6 +108,8 @@ docs/
   EVAL.md                     how to serve a model and score it
   MODEL-CARD.md               release template
   SUBMISSION.md               HackCulture form draft
+  DEMO.md                     60-second demo script
+  SOCIAL.md                   X / LinkedIn launch posts
 results/                      reports and predictions (gitignored except README)
 data/                         generated data (gitignored)
 ```
@@ -102,7 +120,7 @@ data/                         generated data (gitignored)
 |---|---|
 | `make bootstrap` | venv, deps, `.env` check, tests |
 | `make status` | prints `STATE.md` |
-| `make test` | 18 unit tests |
+| `make test` | 20 unit tests |
 | `make dataset` | CUAD + splits + SFT export |
 | `make upload FILE=... NAME=...` | raw dataset to Adaption |
 | `make train DATASET_ID=... [ITERS=1]` | AutoScientist run |
