@@ -12,7 +12,7 @@ import argparse
 import json
 from pathlib import Path
 
-OWNER = "rajgadhwal99"
+OWNER = "meraaz"
 MODEL_SLUG = "nullsafe-qwen3-5-4b"
 VARIATION_SLUG = "pytorch"
 
