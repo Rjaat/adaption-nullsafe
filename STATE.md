@@ -4,7 +4,7 @@
 > this file and commit. Keep it short and current. This is the only file you need to read
 > after cloning on a new machine.
 
-**Last updated:** 2026-12-07 (release complete)
+**Last updated:** 2026-12-08 (release complete, collection pending)
 **Current phase:** Phase 5 — submission
 **Overall status:** 🟢 Model + dataset live on Hugging Face and Kaggle. Waiting for the HackCulture submission window (10 Dec).
 
@@ -45,7 +45,9 @@
 9. [x] Add both links to `docs/MODEL-CARD.md`, `docs/SUBMISSION.md`, `STATE.md`.
 10. [x] Fill `docs/MODEL-CARD.md` and `docs/SUBMISSION.md` with real numbers.
 11. [x] GitHub repo is public (audited: no secrets, no `.env`, largest object 31 KB).
-12. [ ] Submit on HackCulture when the window opens (10–17 Dec).
+12. [ ] Create the Visualize collection in the Adaption UI using `docs/COLLECTION.md`; paste the public link into `docs/SUBMISSION.md` and the README.
+13. [ ] Optional: submit the run to the AutoScientist leaderboard if the run page offers it.
+14. [ ] Submit on HackCulture when the window opens (10–17 Dec).
 
 ## Blockers
 
@@ -82,6 +84,7 @@
 | 2026-12-07 | HF dataset | `RJaat/nullsafe-contracts`, 1,003 rows, CC BY 4.0 |
 | 2026-12-07 | Kaggle model | `meraaz/nullsafe-qwen3-5-4b`, PyTorch version created |
 | 2026-12-07 | Repo public | audited, fresh-clone tests pass (20/20) |
+| 2026-12-08 | Charts + collection plan | `results/charts/`, `docs/COLLECTION.md` |
 
 ## Decisions
 
