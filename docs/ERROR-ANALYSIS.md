@@ -70,6 +70,29 @@ It also has the negation problem from `docs/DEMO.md`: an exclusion phrased in un
 can be returned as the clause itself, and the same wording has produced both answers across
 runs (one run `null`, another the quoted sentence).
 
+## One concrete before/after
+
+Contract: `OPTIMIZEDTRANSPORTATIONMANAGEMENT, INC ... DISTRIBUTOR AGREEMENT`
+Field: `notice_period`, which in CUAD means *notice period to terminate renewal*.
+
+The contract says:
+
+> TERMINATION: ... either ITS or COMWARE shall have the right to terminate this Agreement
+> with 30 days written notice from the other party, for any reason whatsoever.
+
+CUAD marks `notice_period` absent, because this is a termination notice, not a renewal
+notice. The base model returns:
+
+```json
+{"text": "30 days written notice from the other party"}
+```
+
+The tuned model returns `null`.
+
+That is the behaviour the project is about. The base found a real sentence and attached it
+to the wrong field. The tuned model recognised that the field, as defined, is not present.
+No formatting trick, no invented text — just the right decision about absence.
+
 ## What this means
 
 The aggregate improvement is real: the model finds far more clauses and breaks the JSON
