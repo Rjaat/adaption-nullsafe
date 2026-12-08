@@ -69,6 +69,7 @@ Trap numbers use the 68 rows both runs completed. On all 100 traps the tuned mod
 - Kaggle model: https://www.kaggle.com/models/meraaz/nullsafe-qwen3-5-4b
 - Code: https://github.com/Rjaat/adaption-nullsafe
 - Evaluation report: https://github.com/Rjaat/adaption-nullsafe/blob/main/results/REPORT.md
+- Visualize collection: [link once published]
 
 ## Reproduction
 

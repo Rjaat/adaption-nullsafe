@@ -12,6 +12,8 @@ results/*
 !results/README.md
 !results/REPORT.md
 !results/*.report.json
+!results/charts/
+!results/charts/*
 
 # models / outputs
 models/
