@@ -1,5 +1,10 @@
 # Visualize Collection — storyboard
 
+> **Status:** Collections was not visible on the account on launch day (staged rollout).
+> Don't block the submission on it. If it appears, use this plan. If it doesn't, the same
+> charts are in `results/charts/`, and Adaption's Visualize Data chat can still produce the
+> dataset null-rate chart via its "compare null-field rates" option.
+
 Adaption's judging criteria include use of **Visualize**. A published collection is the
 clearest artifact for that: one public link with the dataset and run evidence, arranged as
 a story rather than a wall of numbers.

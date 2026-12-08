@@ -55,6 +55,8 @@ Baseline the base model **before** training, on the exact same harness.
 2. **Blueprint:** policy rules = "never fabricate; use null for absent; evidence must be verbatim".
 3. **AutoScientist:** SFT on `Qwen/Qwen3.5-4B`, `lora_r` 16–32; let it pick batch size.
 4. **Visualize:** QA the data (class balance, null rate per field, duplicate detection).
+   *Not available on the account during the build; equivalent charts are in
+   `results/charts/`.*
 5. **Export:** download adapter, merge into base, push merged weights.
 
 ## 6. Timeline

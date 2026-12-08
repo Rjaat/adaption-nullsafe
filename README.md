@@ -58,9 +58,11 @@ variants. Teaser rows append a summary of an unrelated deal; negation rows state
 clause is absent ("this Agreement contains no non-compete"). Gold labels stay the same,
 which makes the model learn that a nearby mention is not this contract's clause.
 
-**Training.** Adaption's Adaptive Data for column mapping and the "never fabricate; null
-for absent; evidence must be verbatim" policy, then AutoScientist SFT on
-`Qwen/Qwen3.5-4B`: LoRA r=16, one epoch, lr 5e-5.
+**Training.** The 1,003 rows were uploaded to Adaption as a raw prompt/completion dataset,
+then AutoScientist ran SFT on `Qwen/Qwen3.5-4B`: LoRA r=16, one epoch, lr 5e-5. The "never
+fabricate; null for absent; evidence must be verbatim" rules live in the system prompt, not
+in a post-hoc filter. Visualize Collections was not available on the account during the
+build; the null-rate chart is in `results/charts/field_null_rates.png`.
 
 **Evaluation.** `scripts/baseline.py` scores any OpenAI-compatible endpoint on the same
 files. Presence F1 on its own is easy to game, so the report also tracks abstention

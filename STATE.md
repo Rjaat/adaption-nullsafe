@@ -45,11 +45,14 @@
 9. [x] Add both links to `docs/MODEL-CARD.md`, `docs/SUBMISSION.md`, `STATE.md`.
 10. [x] Fill `docs/MODEL-CARD.md` and `docs/SUBMISSION.md` with real numbers.
 11. [x] GitHub repo is public (audited: no secrets, no `.env`, largest object 31 KB).
-12. [ ] Create the Visualize collection in the Adaption UI using `docs/COLLECTION.md`; paste the public link into `docs/SUBMISSION.md` and the README.
+12. [ ] Optional: Collections is not on the account yet. If it appears, use `docs/COLLECTION.md`. Otherwise use Visualize Data's null-rate proxy and do not block submission.
 13. [ ] Optional: submit the run to the AutoScientist leaderboard if the run page offers it.
 14. [ ] Submit on HackCulture when the window opens (10–17 Dec).
 
 ## Blockers
+
+- **Visualize Collections.** Not visible on the account on Dec 8 (staged rollout). Use the
+  Visualize Data null-rate proxy or the local charts; do not block submission.
 
 - **Baseline endpoint.** Done. Base test 53/53; base traps 68/100 (optional to finish).
 - **Tuned endpoint.** Done. Modal app stopped to stop billing.
@@ -85,6 +88,7 @@
 | 2026-12-07 | Kaggle model | `meraaz/nullsafe-qwen3-5-4b`, PyTorch version created |
 | 2026-12-07 | Repo public | audited, fresh-clone tests pass (20/20) |
 | 2026-12-08 | Charts + collection plan | `results/charts/`, `docs/COLLECTION.md` |
+| 2026-12-08 | Collections unavailable | staged rollout; documented the proxy path instead |
 
 ## Decisions
 

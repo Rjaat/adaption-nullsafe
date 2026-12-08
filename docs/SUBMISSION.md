@@ -31,10 +31,14 @@ set, though, it abstains much more reliably than the base model.
 
 Data: 510 CUAD contracts, split by contract title so nothing leaks across train and test.
 Traps: 600 extra rows. Teaser rows append a summary of an unrelated deal; negation rows
-state that a clause is absent. Training: Adaption's Adaptive Data for column mapping and
-the "never fabricate; null for absent; evidence must be verbatim" policy, then
-AutoScientist SFT on `Qwen/Qwen3.5-4B` (LoRA r=16, one epoch, lr 5e-5). Evaluation: one
-harness for base and tuned, on 53 held-out contracts plus 100 trap variants.
+state that a clause is absent. I uploaded the 1,003 instruction/response rows to Adaption
+as a raw dataset (prompt/completion column mapping) and trained with AutoScientist SFT on
+`Qwen/Qwen3.5-4B` (LoRA r=16, one epoch, lr 5e-5). Evaluation: one harness for base and
+tuned, on 53 held-out contracts plus 100 trap variants.
+
+The "never fabricate; null for absent; evidence must be verbatim" rules are in the system
+prompt, not in a post-hoc filter. Visualize Collections was not available on my account
+during the build, so the dataset null-rate chart is in the repository instead.
 
 ## Results
 
@@ -69,7 +73,7 @@ Trap numbers use the 68 rows both runs completed. On all 100 traps the tuned mod
 - Kaggle model: https://www.kaggle.com/models/meraaz/nullsafe-qwen3-5-4b
 - Code: https://github.com/Rjaat/adaption-nullsafe
 - Evaluation report: https://github.com/Rjaat/adaption-nullsafe/blob/main/results/REPORT.md
-- Visualize collection: [link once published]
+- Visualize: null-rate chart, `results/charts/field_null_rates.png` (Collections was not available on the account during the build)
 
 ## Reproduction
 
