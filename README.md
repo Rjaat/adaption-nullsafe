@@ -86,6 +86,7 @@ covers a fresh machine, including the Adaption upload/train commands.
 - Dataset: https://huggingface.co/datasets/RJaat/nullsafe-contracts
 - Kaggle: https://www.kaggle.com/models/meraaz/nullsafe-qwen3-5-4b
 - Evaluation report: [`results/REPORT.md`](results/REPORT.md)
+- Error analysis: [`docs/ERROR-ANALYSIS.md`](docs/ERROR-ANALYSIS.md)
 - Visualize storyboard: [`docs/COLLECTION.md`](docs/COLLECTION.md)
 
 ## Repo layout

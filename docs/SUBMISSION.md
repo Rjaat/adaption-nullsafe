@@ -59,6 +59,8 @@ Trap numbers use the 68 rows both runs completed. On all 100 traps the tuned mod
 
 ## What I'd do next
 
+- Field-specific hard negatives. The error analysis shows expiration dates confused with
+  termination clauses, and signature dates confused with agreement dates.
 - More varied negation phrasings, plus a stability check. The current trap set uses one
   template, and the model has returned both `null` and the quoted sentence for
   near-identical inputs.
@@ -73,6 +75,7 @@ Trap numbers use the 68 rows both runs completed. On all 100 traps the tuned mod
 - Kaggle model: https://www.kaggle.com/models/meraaz/nullsafe-qwen3-5-4b
 - Code: https://github.com/Rjaat/adaption-nullsafe
 - Evaluation report: https://github.com/Rjaat/adaption-nullsafe/blob/main/results/REPORT.md
+- Error analysis: https://github.com/Rjaat/adaption-nullsafe/blob/main/docs/ERROR-ANALYSIS.md
 - Visualize: null-rate chart, `results/charts/field_null_rates.png` (Collections was not available on the account during the build)
 
 ## Reproduction

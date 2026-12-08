@@ -89,6 +89,7 @@
 | 2026-12-07 | Repo public | audited, fresh-clone tests pass (20/20) |
 | 2026-12-08 | Charts + collection plan | `results/charts/`, `docs/COLLECTION.md` |
 | 2026-12-08 | Collections unavailable | staged rollout; documented the proxy path instead |
+| 2026-12-08 | Error analysis | per-field regressions found: expiration date, agreement date, non-compete |
 
 ## Decisions
 

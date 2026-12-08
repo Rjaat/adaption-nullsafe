@@ -12,6 +12,7 @@ results/*
 !results/README.md
 !results/REPORT.md
 !results/*.report.json
+!results/*.csv
 !results/charts/
 !results/charts/*
 

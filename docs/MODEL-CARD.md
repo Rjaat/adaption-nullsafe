@@ -88,6 +88,8 @@ all 100 traps the tuned model is 0.980 schema-valid with 0.100 hallucination.
 - Whole-document context required; chunked input changes what `null` means.
 - CUAD annotations are not a substitute for lawyer review.
 - Long documents are expensive to serve.
+- Field-level failures (expiration dates, agreement dates, non-compete) are written up in
+  [ERROR-ANALYSIS.md](https://github.com/Rjaat/adaption-nullsafe/blob/main/docs/ERROR-ANALYSIS.md).
 
 ## Reproduction
 
