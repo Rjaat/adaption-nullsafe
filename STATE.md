@@ -4,9 +4,9 @@
 > this file and commit. Keep it short and current. This is the only file you need to read
 > after cloning on a new machine.
 
-**Last updated:** 2026-12-08 (release complete, collection pending)
-**Current phase:** Phase 5 — submission
-**Overall status:** 🟢 Model + dataset live on Hugging Face and Kaggle. Waiting for the HackCulture submission window (10 Dec).
+**Last updated:** 2026-12-14 (SUBMITTED)
+**Current phase:** Phase 6 — under review
+**Overall status:** ✅ Submitted 2026-12-14 14:09 IST. Submission ID `6b1fab572d3e8ef540743939`, status *Under Review*. Nothing is editable now.
 
 ## Key IDs
 
@@ -30,7 +30,9 @@
 | Eval endpoint | A100 vLLM (LAN, retired) + Modal endpoints below |
 | Modal `serve_base` | `https://rajgadhwal99--nullsafe-vllm-serve-base.us-east.modal.run/v1` |
 | Modal `serve_tuned` | `https://rajgadhwal99--nullsafe-vllm-serve-tuned.us-east.modal.run/v1` (model id `nullsafe`) |
-| HackCulture entry | ⬜ not submitted (window 10–17 Dec) |
+| HackCulture entry | ✅ **submitted** 2026-12-14 · ID `6b1fab572d3e8ef540743939` |
+| LinkedIn post | https://lnkd.in/p/g2AKaeqb |
+| X post | https://x.com/rajeshjaat__/status/2132340192057098357 |
 
 ## Next actions
 
@@ -47,7 +49,8 @@
 11. [x] GitHub repo is public (audited: no secrets, no `.env`, largest object 31 KB).
 12. [ ] Optional: Collections is not on the account yet. If it appears, use `docs/COLLECTION.md`. Otherwise use Visualize Data's null-rate proxy and do not block submission.
 13. [ ] Optional: submit the run to the AutoScientist leaderboard if the run page offers it.
-14. [ ] Submit on HackCulture when the window opens (10–17 Dec).
+14. [x] Submit on HackCulture — 2026-12-14, ID `6b1fab572d3e8ef540743939`.
+15. [ ] Dec 19: check top-10 announcement. Dec 21: winners.
 
 ## Blockers
 
@@ -90,6 +93,7 @@
 | 2026-12-08 | Charts + collection plan | `results/charts/`, `docs/COLLECTION.md` |
 | 2026-12-08 | Collections unavailable | staged rollout; documented the proxy path instead |
 | 2026-12-08 | Error analysis | per-field regressions found: expiration date, agreement date, non-compete |
+| 2026-12-14 | **Submitted** | submission `6b1fab572d3e8ef540743939`, under review |
 
 ## Decisions
 
